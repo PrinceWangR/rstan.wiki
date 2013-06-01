@@ -71,7 +71,7 @@ information.
 
   * *Mac:* Xcode from Apple, for Mac OS X 10.7 ("Lion") or later:  https://developer.apple.com/xcode/  <br/> Xcode's Command Line Tools option needs to be installed. If using an installer application, it should be an option in the install process. If installed via the App Store, it is available under the downloads tab in Xcode's preferences. <br /> An alternative distribution of the C++ compiler tools, available for OS X 10.6 ("Snow Leopard") or later, is available from https://github.com/kennethreitz/osx-gcc-installer/
 
-  * *Windows:* GCC in Rtools, http://cran.r-project.org/bin/windows/Rtools/  <br/> More details can be found at [Install Rtools On Windows](https://code.google.com/p/stan/wiki/RtoolsOnWindows).
+  * *Windows:* GCC in Rtools, http://cran.r-project.org/bin/windows/Rtools/  <br/> More details can be found at [Install Rtools On Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
 
   * *Linux:* GCC or Clang. Generally it is easy to use a package management tool in your Linux distribution such as _apt_ on Debian (or Debian based) and _yum_ on Fedora (or Fedora based). For example, use `apt-get install build-essential` on Debian.
 
@@ -220,7 +220,7 @@ instead of directly declaring `theta` as parameters. By parameterizing this
 way, the sampler will run more efficiently.  
 
 In RStan, we can also specify the Stan model using a file. For example, we can download
-[http://wiki.stan.googlecode.com/git/rstangettingstarted/8schools.stan 8schools.stan] 
+[8schools.stan](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
 file to our working directory and use the following usage of function `stan` instead. 
 ```
 fit1 <- stan(file = '8schools.stan', data = schools_dat, 
@@ -335,8 +335,9 @@ The Rats example is also a popular example. For example, we can find the
 Gelfand _et al_ (1990). 
 The data are about the growth of 30 rats weekly for five weeks. 
 In the following table, we list the data, in which we use `x` to denote the dates
-the data were collected. We can try this example using the linked data [rats.txt](http://wiki.stan.googlecode.com/git/rstangettingstarted/rats.txt)
-and model code [rats.stan](http://stan.googlecode.com/git/src/models/bugs_examples/vol1/rats/rats.stan rats.stan). 
+the data were collected. We can try this example using the linked data 
+[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)
+and model code [rats.stan](https://raw.github.com/stan-dev/stan/develop/src/models/bugs_examples/vol1/rats/rats.stan).
 
 Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36 
 -----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----
