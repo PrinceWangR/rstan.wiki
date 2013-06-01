@@ -24,7 +24,7 @@ edit the system `PATH`. Once the option is checked, system `PATH`
 would be edited to include important folders of Rtools by the installation
 process). 
 
-![editpathrtools](http://wiki.stan.googlecode.com/git/img/editpathrtools.png)
+![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
 
    
 ## Check if Rtools can be used in R
