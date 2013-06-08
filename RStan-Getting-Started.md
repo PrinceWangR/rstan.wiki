@@ -152,9 +152,9 @@ install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
 
 ### Load rstan
 The package names is rstan, so we need to use `library(rstan)` to load the package. 
-{{{
+```
 library(rstan) 
-}}}
+```
 
 ### Set up optimization level for compiling C++ code
 
