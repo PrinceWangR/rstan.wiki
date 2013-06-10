@@ -329,7 +329,7 @@ fit <- stan(file = '8schools.stan', data = c("J", "y", "sigma_y"),
 ### Example 2: Rats
 
 The Rats example is also a popular example. For example, we can find the
-[OpenBUGS](http://www.openbugs.info OpenBUGS) version from
+[OpenBUGS](http://www.openbugs.info) version from
 [here](http://www.openbugs.info/Examples/Rats.html), which originally is from
 Gelfand _et al_ (1990). 
 The data are about the growth of 30 rats weekly for five weeks. 
