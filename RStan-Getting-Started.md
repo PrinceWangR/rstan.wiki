@@ -240,15 +240,15 @@ The object `fit2`, returned from function `stan` is an S4 object of class
 `stanfit`. Methods such as `print` and `plot` are associated with the fitted
 result so we can use the following code to check out the results in `fit2`. 
 `print` provides a summary for the parameter of the model as well
-as the log-posterior with name `lp__` (see the following example outout).  
+as the log-posterior with name `lp__` (see the following example output).  
 For more methods and details of class `stanfit`, see the help of class `stanfit`. 
 
 In particular, we can use `extract` function on `stanfit` objects to 
-obtain the posterior samples. `extract` extracts samples from the stanfit
-object into a list of arrays for parameters of interest, or just an array. 
+obtain the samples. `extract` extracts samples from the stanfit
+object as a list of arrays for parameters of interest, or just an array. 
 In addition, S3 functions `as.array` and `as.matrix` are defined 
 for `stanfit` object (using `help("as.array.stanfit")` to check
-out its help). 
+out the help document in R). 
 
 ```
 print(fit2)
@@ -317,8 +317,7 @@ Then we can read the data from "8schools.rdump" as follows.
 schools_dat <- read_rdump('8schools.rdump')
 ```
 
-The R dump file actually can be sourced using function `source` in R, which however by default would 
-read all the data into the global environment. In this case, we can specify the data for function `stan` using
+The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can specify the data for function `stan` using
 object names. That is, 
 ```
 source('8schools.rdump') 
