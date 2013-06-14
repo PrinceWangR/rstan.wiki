@@ -117,6 +117,7 @@ a different `repos` (see below R code) for
 `install.packages` to install rstan _from source_. 
 
 ```
+Sys.setenv(R_MAKEVARS_USER = '')
 ## add current repository of rstan
 options(repos = c(getOption("repos"), rstan = "http://wiki.stan.googlecode.com/git/R"))
 install.packages('rstan', type = 'source')
