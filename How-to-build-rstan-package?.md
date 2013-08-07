@@ -27,7 +27,7 @@ Removed empty directory ‘rstan/inst/include/stansrc/models/bugs_examples/vol3/
 * building ‘rstan_1.3.0.tar.gz’
 ```
 
-After executing `make build`, there would be file _rstan_#.##.##.gz_, which is the rstan source package that can be installed using _R_'s package installation approaches such as `R CMD INSTALL`. In addition, `make install` can be used here to directly install rstan. 
+After executing `make build`, file _rstan_#.##.##.gz_ should be created.  This file is the rstan source package that can be installed using _R_'s package installation approaches such as `R CMD INSTALL`. In addition, `make install` can be used here to directly install rstan. 
 
 ```
 $ make install
@@ -46,7 +46,7 @@ R --vanilla CMD check --as-cran rstan_1.3.0.tar.gz
 ```
 
 # rstan unit tests
-Besides part the tests included in rstan package, some external tests are in folder _tests_, which is also shown above. The tests defined there can be run after rstan is installed: 
+Besides some tests included in rstan package, some external tests are in folder _tests_, which is also shown above. The tests defined there can be run after rstan is installed: 
 
 ```
 $ cd tests/
