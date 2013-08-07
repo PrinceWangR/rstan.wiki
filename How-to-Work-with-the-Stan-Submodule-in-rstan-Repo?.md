@@ -10,7 +10,7 @@ And later, we need to update the submodule with
 $ git submodule update
 ```
 
-The following are an example: 
+The following is an example: 
 
 ```sh
 $ git clone https://github.com/stan-dev/rstan.git rstan.repo
