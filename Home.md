@@ -13,5 +13,5 @@ In case you want to build the latest (potentially unstable) version from the sou
 
 ### Developers
 
-* [How to work with the stan submodule](https://github.com/stan-dev/rstan/wiki/How-to-work-with-the-stan-submodule-in-rstan-repo%3F) 
+* [How to Work with the Stan Submodule on GitHub](https://github.com/stan-dev/rstan/wiki/How-to-work-with-the-stan-submodule-in-rstan-repo%3F) 
 Instructions on how the RStan repository incorporates the Stan repository on GitHub
