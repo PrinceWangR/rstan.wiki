@@ -1,5 +1,3 @@
-# Rstan Getting Started 
- 
 <wiki:toc max_depth="2" /> 
 
 ## Introduction 
