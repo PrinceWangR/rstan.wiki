@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-RStan is the R (http://www.r-project.org/) interface for Stan. This howto includes:
+RStan is the R (http://www.r-project.org/) interface for Stan. This how to includes:
   * how to install RStan 
   * how to use RStan 
 
