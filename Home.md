@@ -6,7 +6,7 @@ This is the home of the RStan Wiki.  There are pages for users and developers.
 <br />
 Instructions for installing and using the latest stable version of RStan, with links to R doc.
 
-* [Install rtools for Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
+* [Install Rtools for Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows)
 <br />
 You may need to install compilers, etc. on Windows
 
