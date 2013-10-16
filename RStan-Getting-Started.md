@@ -30,17 +30,17 @@ For version 0.97.168 or later, this step can be skipped (the safe way is to exec
 and see if the result is not empty).  For versions before 0.97.168, 
 it must be set to one of the following values _before installing and
 using Stan_:
-```
+```text
 # for 64-bit RStudio 
 > Sys.setenv(R_ARCH = '/x86_64')
 ```
-```
+```text
 # for 32-bit RStudio
 > Sys.setenv(R_ARCH = '/i386')
 ```
 If you are unsure whether to use the 32-bit or 64-bit configuration, execute
 the following in R: 
-```
+```text
 > .Platform$r_arch
 ```
 
@@ -51,7 +51,7 @@ As an R package, rstan depends on packages
 [inline](http://cran.r-project.org/web/packages/inline/index.html).  So before
 installing rstan, these packages need to be installed as the following R code
 shows. 
-```
+```text
 install.packages('inline')
 install.packages('Rcpp')
 ```
@@ -75,7 +75,7 @@ information.
 
 We can use the following R code to see if there is a C++ compiler that can be
 used by R. 
-```
+```text
 # using library inline to compile a C++ code on the fly
 library(inline) 
 library(Rcpp)
@@ -100,7 +100,7 @@ If there is not any version of rstan installed before, skip this step.
 Otherwise, call `set_cppo('fast')` first and then uninstall rstan (the following
 code can be used.) 
 
-```
+```text
 library(rstan)
 set_cppo('fast')
 detach("package:rstan", unload = TRUE)
@@ -109,40 +109,21 @@ remove.packages('rstan')
 
 ### Install RStan
 
-Currently, RStan is not on [CRAN](http://cran.r-project.org/), so we need to use
-a different `repos` (see below R code) for 
-`install.packages`.  And we need to call 
-`install.packages` to install rstan _from source_. 
+Currently, RStan is not on [CRAN](http://cran.r-project.org/). Installing this release requires the `devtools` package, which is on CRAN. 
 
-```
-Sys.setenv(R_MAKEVARS_USER = '')
-## add current repository of rstan
-options(repos = c(getOption("repos"), rstan = "http://wiki.stan.googlecode.com/git/R"))
-install.packages('rstan', type = 'source')
-```
-
-For RStudio users, a false warning as the following one might be issued (not necessarily).
-But as long as it downloads the source of package rstan and starts to install it (beginning
-with compiling C++ code in RStan), the warning can be ignored. 
-
-```
-> install.packages('rstan', type = 'source')
-Warning in install.packages :
-  package ‘rstan’ is not available (for R version 3.0.0)
+```text
+library(devtools)
+install_url('https://github.com/stan-dev/rstan/releases/download/v1.3.0/rstan_1.3.0.tar.gz')
 ```
 
 After the new version of RStan is installed, please restart R. 
 
 In addition, for Mac and Windows users, if both 32-bit and 64-bit of RStan 
-need be installed (for example, on Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), 
-an option to `install.packages` should be added as the following code shows. 
-If you are not sure you need both of them, chances are this option is not needed
-and this part of instruction can be ignored. 
+needs to be installed (for example, on Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), the [source RStan package](https://github.com/stan-dev/rstan/releases/download/v1.3.0/rstan_1.3.0.tar.gz) should be downloaded and installed using `install.packages`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored. 
 Information regarding 32-bit or 64-bit version of R for windows can be found at [R for Windows FAQ](http://cran.r-project.org/bin/windows/base/rw-FAQ.html#Should-I-run-32_002dbit-or-64_002dbit-R_003f)
-and the idea there can be applied to Mac similarly. And if you use only RStudio, 
-this part can almost be ignored as well. 
-```
-install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
+and the idea there can be applied to Mac similarly.
+```text
+install.packages('rstan_1.3.0.tar.gz', repos=NULL, type = 'source', INSTALL_opts = "--merge-multiarch")
 ```
 
 
@@ -151,7 +132,7 @@ install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
 
 ### Load rstan
 The package names is rstan, so we need to use `library(rstan)` to load the package. 
-```
+```text
 library(rstan) 
 ```
 
@@ -162,12 +143,12 @@ of how to compile the C++ code can be changed through function `set_cppo` in pac
 In general, we suggest using the `fast` mode as indicated by the following first example.  
 And to make debug easier, mode `debug` can be used. More details can be found in the documentation.
 
-```
+```text
 library(rstan)
 set_cppo("fast")  # for best running speed
 ```
 
-```
+```text
 library(rstan)
 set_cppo('debug') # make debug easier
 ```
@@ -182,7 +163,7 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
-```
+```text
 schools_code <- '
   data {
     int<lower=0> J; // number of schools 
@@ -221,7 +202,7 @@ way, the sampler will run more efficiently.
 In RStan, we can also specify the Stan model using a file. For example, we can download
 [8schools.stan](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
 file to our working directory and use the following usage of function `stan` instead. 
-```
+```text
 fit1 <- stan(file = '8schools.stan', data = schools_dat, 
              iter = 1000, chains = 4)
 ```
@@ -231,7 +212,7 @@ fit the model with other data or settings. This would save us time
 of compiling the C++ code for the model. By specifying parameter
 `fit` for function `stan`, we can fit the model again. For example,
 if we want to sample more iterations, we can proceed as follows. 
-```
+```text
 fit2 <- stan(fit = fit1, data = schools_dat, iter = 10000, chains = 4)
 ```
 
@@ -249,7 +230,7 @@ In addition, S3 functions `as.array` and `as.matrix` are defined
 for `stanfit` object (using `help("as.array.stanfit")` to check
 out the help document in R). 
 
-```
+```text
 print(fit2)
 plot(fit2)
 
@@ -264,7 +245,7 @@ a2 <- as.array(fit2)
 m <- as.matrix(fit2)
 ```
 
-```
+```text
 > print(fit)
 Inference for Stan model: schools_code.
 4 chains, each with iter=1000; warmup=500; thin=1; 
@@ -304,7 +285,7 @@ function `read_rdump` to read all the data into an R list.  For example, we
 have a file named _8schools.rdump_ that contains the following text in our
 working directory. 
 
-```
+```text
 J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
 sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
@@ -312,13 +293,13 @@ sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
 
 
 Then we can read the data from "8schools.rdump" as follows. 
-```
+```text
 schools_dat <- read_rdump('8schools.rdump')
 ```
 
 The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can specify the data for function `stan` using
 object names. That is, 
-```
+```text
 source('8schools.rdump') 
 fit <- stan(file = '8schools.stan', data = c("J", "y", "sigma_y"), 
             iter = 1000, chains = 4) 
@@ -356,7 +337,7 @@ Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
  15  | 163 | 216 | 242 | 281 | 312 |     | 30  | 153 | 200 | 244 | 286 | 324 
 
 
-```
+```text
 library(rstan)  
 y <- read.table('rats.txt', header = TRUE)
 x <- c(8, 15, 22, 29, 36)
@@ -377,7 +358,7 @@ chains are run sequentially). An example of using function `mclapply`
 using package parallel is provided in the example section of the document of
 `sflist2stanfit`. 
 
-```
+```text
 library(rstan)
 example(sflist2stanfit)
 ```
