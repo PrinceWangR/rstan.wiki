@@ -3,8 +3,11 @@
 ## Introduction 
 
 RStan is the R (http://www.r-project.org/) interface for Stan. This how to includes:
-  * how to install RStan 
-  * how to use RStan 
+  * [prerequisites](RStan-Getting-Started#prerequisites)
+  * [how to install RStan](RStan-Getting-Started#how-to-install-rstan)
+  * [how to use RStan](RStan-Getting-Started#how-to-use-rstan)
+
+***
 
 ## Prerequisites 
 
@@ -93,6 +96,8 @@ cat(hellofun(), '\n')
 If you run the above lines in R and you have C++, you'll get `hello world` to
 appear in your R console.
 
+***
+
 ## How to Install RStan
 
 ### Prepare
@@ -127,7 +132,7 @@ and the idea there can be applied to Mac similarly. (Unfortunately, it seems tha
 install.packages('rstan_2.0.0.tar.gz', repos=NULL, type = 'source', INSTALL_opts = "--merge-multiarch")
 ```
 
-
+***
 
 ## How to Use RStan
 
@@ -364,6 +369,7 @@ library(rstan)
 example(sflist2stanfit)
 ```
 
+***
 
 ## Need More Help
 
