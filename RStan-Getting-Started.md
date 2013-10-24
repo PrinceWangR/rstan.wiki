@@ -7,8 +7,6 @@ RStan is the R (http://www.r-project.org/) interface for Stan. This how to inclu
   * [how to install RStan](RStan-Getting-Started#how-to-install-rstan)
   * [how to use RStan](RStan-Getting-Started#how-to-use-rstan)
 
-***
-
 ## Prerequisites 
 
 ### R
@@ -95,8 +93,6 @@ cat(hellofun(), '\n')
 
 If you run the above lines in R and you have C++, you'll get `hello world` to
 appear in your R console.
-
-***
 
 ## How to Install RStan
 
