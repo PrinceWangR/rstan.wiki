@@ -100,6 +100,10 @@ appear in your R console.
 
 ## How to Install RStan
 
+### Prerequisites
+
+Make sure that you have satisfied the prerequisites for installing RStan (see above).  
+
 ### Prepare
    
 If there is not any version of rstan installed before, skip this step. 
