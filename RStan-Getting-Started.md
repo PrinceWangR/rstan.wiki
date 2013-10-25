@@ -135,8 +135,6 @@ and the idea there can be applied to Mac similarly.
 install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
 ```
 
-***
-
 ## How to Use RStan
 
 ### Load rstan
@@ -394,7 +392,7 @@ it is important to provide enough information such as the following:
 ## Reference
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
-  * The Stan Development Team (2013).  [Stan Modeling Language User's Guide and Reference Manual](http://stan.googlecode.com/files/stan-reference-1.3.0.pdf).  
+  * The Stan Development Team (2013).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.0.1/stan-reference-2.0.1.pdf).  
   * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
