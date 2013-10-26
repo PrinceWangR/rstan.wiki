@@ -118,8 +118,10 @@ remove.packages('rstan')
 Currently, RStan is not on [CRAN](http://cran.r-project.org/). Installing this release requires 
 setting up a special repository. 
 
-```text
+<!--
 Sys.setenv(R_MAKEVARS_USER='')
+-->
+```text
 options(repos = c(getOption("repos"), rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
 install.packages('rstan', type = 'source')
 ```
