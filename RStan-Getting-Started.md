@@ -2,10 +2,11 @@
 
 ## Introduction 
 
-RStan is the R (http://www.r-project.org/) interface for Stan. This how to includes:
-  * [prerequisites](RStan-Getting-Started#prerequisites)
-  * [how to install RStan](RStan-Getting-Started#how-to-install-rstan)
-  * [how to use RStan](RStan-Getting-Started#how-to-use-rstan)
+RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
+
+  * [Prerequisites to installing RStan](RStan-Getting-Started#prerequisites)
+  * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
+  * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
 
 ## Prerequisites 
 
@@ -15,11 +16,11 @@ R version 2.15.1 or later is required; the latest version is available from
 
 http://www.r-project.org/ 
 
-Follow the download link, then choose a mirror (we recommend Australia), then
+Follow the download link, then choose a mirror (we recommend Austria), then
 click on the link for your platform (Windows, Linux, or Mac).  For Windows,
 there is an additional step of choosing the "base" package before the download.
 
-The linux and Mac versions of the R command-line and GUI should install and
+The Linux and Mac versions of the R command-line and GUI should install and
 work with the default configurations.  
 
 
@@ -71,7 +72,7 @@ information.
 
   * *Mac:* Xcode from Apple, for Mac OS X 10.7 ("Lion") or later:  https://developer.apple.com/xcode/  <br/> Xcode's Command Line Tools option needs to be installed. If using an installer application, it should be an option in the install process. If installed via the App Store, it is available under the downloads tab in Xcode's preferences. <br /> An alternative distribution of the C++ compiler tools, available for OS X 10.6 ("Snow Leopard") or later, is available from https://github.com/kennethreitz/osx-gcc-installer/
 
-  * *Windows:* GCC in Rtools, http://cran.r-project.org/bin/windows/Rtools/  <br/> More details can be found at [Install Rtools On Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
+  * *Windows:*  [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
 
   * *Linux:* GCC or Clang. Generally it is easy to use a package management tool in your Linux distribution such as _apt_ on Debian (or Debian based) and _yum_ on Fedora (or Fedora based). For example, use `apt-get install build-essential` on Debian.
 
@@ -357,6 +358,8 @@ rats_fit <- stan(file = 'rats.stan', data = rats_dat, verbose = FALSE)
 
 ### Sample multiple chains in parallel
 
+[*Warning: The ```parallels``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libs may be used.*]
+
 To facilitate running multiple chains in parallel, 
 RStan provides function `sflist2stanfit` to consolidate a list of
 `stanfit` objects for the same model to one `stanfit` object.  
@@ -371,8 +374,6 @@ using package parallel is provided in the example section of the document of
 library(rstan)
 example(sflist2stanfit)
 ```
-
-***
 
 ## Need More Help
 
