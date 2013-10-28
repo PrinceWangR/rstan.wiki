@@ -29,7 +29,11 @@ process).
    
 ## Check if Rtools can be used in R
 
-Open R, execute `Sys.getenv("PATH")` as the following to see if Rtools is
+Close the current R session.
+
+Open a new R session.
+
+Execute `Sys.getenv("PATH")` as the following to see if Rtools is
 included in system `PATH`. In the following output, the first two are 
 `c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.6-3\\bin` if Rtools is installed 
 to `c:\\Rtools`. If these two do no appear, check if installing Rtools had
