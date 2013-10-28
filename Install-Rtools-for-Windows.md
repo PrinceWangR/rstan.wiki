@@ -1,4 +1,4 @@
-## Introduction
+### Introduction
 
 Rtools provides a toolchain for Windows platform that work well
 with R. It mainly includes GNU make, GNU gcc, and other utilities 
@@ -7,7 +7,7 @@ how to install Rtools on Windows.  This howto includes:
   * install Rtools
   * check if Rtools can be used by R 
 
-## Install Rtools
+### Install Rtools
 
 Download Rtools from http://cran.r-project.org/bin/windows/Rtools/.
 (choose the most recent one that supports the version of R you have installed).
@@ -24,7 +24,7 @@ process).
 ![editpathrtools](https://raw.github.com/wiki/stan-dev/rstan/editpathrtools.png)
 
    
-## Check if Rtools can be used in R
+### Check if Rtools can be used in R
 
 Close the current R session.
 
