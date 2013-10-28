@@ -1,6 +1,3 @@
-# Install Rtools on Windows 
-
-
 ## Introduction
 
 Rtools provides a toolchain for Windows platform that work well
