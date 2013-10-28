@@ -39,9 +39,9 @@ manually (or using some other tool). For simplicity, we suggest reinstalling
 Rtools and make sure `PATH` is edited (only check the option)
 during the installation. 
 
-```
+```text
 >Sys.getenv('PATH')
-[1] "c:\\Rtools\\bin;c:\\Rtools\\gcc-4.6.3\\bin;C:\Windows\\system32;
+[1] "c:\\\\Rtools\\\\bin;c:\\\\Rtools\\\\gcc-4.6.3\\\\bin;...
 ```
 
 Further, we can check if `g++` can be really called from R. For example, we 
