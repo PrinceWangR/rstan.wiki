@@ -114,6 +114,25 @@ detach("package:rstan", unload = TRUE)
 remove.packages('rstan') 
 ```
 
+### Special Steps for Xcode 5.0.1, R 3.0.2, and Mac OS X 10.9 (Mavericks)
+
+To use the latest tools: Mac OS X version 10.9 (aka Mavericks), Xcode toolset version 5.0.1, and R version 3.0.2 (installed in the usual way from the precompiled binary ```.pkg``` file), you need to create a file
+
+```text
+~/.R/Makevars
+```
+
+with content
+
+```text
+CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
+CXXFLAGS="-mtune=native  -O3 -Wall -pedantic -Wconversion"
+```
+
+before proceeding.  Without the architecture and library link, the library will build but can't be linked to R.  
+
+Note that the compiler ```clang++``` can be specified instead of ```g++``` in the ```CXX``` definition.
+
 ### Install RStan
 
 Currently, RStan is not on [CRAN](http://cran.r-project.org/). Installing this release requires 
