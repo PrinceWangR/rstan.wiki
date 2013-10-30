@@ -149,7 +149,7 @@ install.packages('rstan', type = 'source')
 After the new version of RStan is installed, please restart R. 
 
 In addition, for some operating systems such as Windows, if both 32-bit and 64-bit of RStan 
-needs to be installed (for example, on some Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), `--merge-multiarch` needs to be added to `install.packages`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored. 
+need to be installed (for example, on some Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), `--merge-multiarch` needs to be added to `install.packages`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored. 
 Information regarding 32-bit or 64-bit version of R for windows can be found at [R for Windows FAQ](http://cran.r-project.org/bin/windows/base/rw-FAQ.html#Should-I-run-32_002dbit-or-64_002dbit-R_003f)
 and the idea there can be applied to Mac similarly. 
 
