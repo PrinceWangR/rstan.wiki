@@ -14,6 +14,10 @@ You may need to install compilers, etc. on Windows
 <br />
 In case you want to build the latest (potentially unstable) version from the source
 
+* [Example Models] (https://github.com/stan-dev/rstan/wiki/Example-Models)
+<br />
+How to do various examples with RStan
+
 ### Developers
 
 * [How to Work with the Stan Submodule on GitHub](https://github.com/stan-dev/rstan/wiki/How-to-work-with-the-stan-submodule-in-rstan-repo%3F) 
