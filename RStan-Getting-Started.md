@@ -122,13 +122,13 @@ To use the latest tools
 * Xcode toolset version 5.0.1 including the latest command-line tools for Mavericks (now a separate download from Xcode), and 
 * R version 3.0.2 (installed in the usual way from the precompiled binary ```.pkg``` file), 
 
-you need to create a file
+You need to create or edit the file
 
 ```text
 ~/.R/Makevars
 ```
 
-with content
+so that its content is exactly
 
 ```text
 CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
