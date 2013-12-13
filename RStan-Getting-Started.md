@@ -24,6 +24,7 @@ The Linux and Mac versions of the R command-line and GUI should install and
 work with the default configurations.  
 
 
+<!--
 **RStudio**
 
 For [RStudio](http://www.rstudio.org/) users on the Mac platform, the
@@ -45,6 +46,7 @@ the following in R:
 ```text
 > .Platform$r_arch
 ```
+-->
 
 ### Other R packages
 
@@ -132,7 +134,6 @@ so that its content is exactly
 
 ```text
 CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
-CXXFLAGS="-mtune=native  -O3 -Wall -pedantic -Wconversion"
 ```
 
 before proceeding.  Without the architecture and library link, the library will build but can't be linked to R.  
@@ -428,3 +429,4 @@ it is important to provide enough information such as the following:
   * [OpenBUGS](http://www.openbugs.info/w/FrontPage)
   * [JAGS](http://mcmc-jags.sourceforge.net/)
   * [Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html)
+
