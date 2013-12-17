@@ -393,20 +393,22 @@ library(rstan)
 example(sflist2stanfit)
 ```
 
-For example, to run model "foo.stan" in parallel on 4 cores, use:
+For example, to run four chains for the model in file `foo.stan` in parallel on two cores, use:
 
 ```text
 foo_data <- ...;
 rng_seed <- ...;
 sflist <- 
-  mclapply(1:4, mc.cores = 4, 
+  mclapply(1:4, mc.cores = 2, 
            function(i) stan("foo.stan", data=foo_data, seed = rng_seed, 
                             chains = 1, chain_id = i, refresh = -1))
 ```
 
-The `1:4` indicates how many chains to run, and the `mc.cores` indicates how many cores to use;  these don't have to match.  It's important that you use different values for chain ID and that you use 'chains=1'.  If you have precompiled the model, you can add `fit=previous_fit` as an argument to `stan()` to avoid compiling the model again for each chain.  
+The `1:4` indicates how many chains to run, and the `mc.cores` indicates how many cores to use;  as in this example, these don't have to match.  It's important that you use different values for chain ID and that you use `chains=1` in each call.  
 
-To collect the results back into a Stan fit object, use:
+If you already have a fit object `previous_fit` for `foo.stan`, you can add `fit=previous_fit` as an argument to `stan()` to avoid the overhead of compiling the model again for each chain.  
+
+To collect the results back into a single Stan fit object for inference, use:
 
 ```
 fit <- sflist2stanfit(sflist)
