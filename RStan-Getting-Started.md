@@ -1,5 +1,9 @@
 <wiki:toc max_depth="2" /> 
 
+## Latest Version: 2.1.0
+
+All install instructions below are for Version 2.1.0, which was released 27 December, 2013.
+
 ## Introduction 
 
 RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
