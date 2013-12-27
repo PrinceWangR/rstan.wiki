@@ -1,7 +1,6 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-
 ### Latest Version: _2.1.0_  &nbsp; <small>(27 Dec 2013)</small>
 
 All install instructions below are for the latest version of RStan.
@@ -14,10 +13,9 @@ RStan is the R (http://www.r-project.org/) interface for Stan. This how-to inclu
   * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
   * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
 
-For more information on Stan and its modeling languages (including many examples) see:
+For more information on Stan and its modeling language, see:
 
   * [Stan Home Page](http://mc-stan.org/)
-
 
 
 ### Prerequisites 
