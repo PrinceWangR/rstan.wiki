@@ -1,10 +1,10 @@
 <wiki:toc max_depth="2" /> 
 
-## Latest Version: 2.1.0
+### Latest Version: 2.1.0
 
 All install instructions below are for Version 2.1.0, which was released 27 December, 2013.
 
-## Introduction 
+### Introduction 
 
 RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
 
@@ -12,9 +12,9 @@ RStan is the R (http://www.r-project.org/) interface for Stan. This how-to inclu
   * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
   * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
 
-## Prerequisites 
+### Prerequisites 
 
-### R
+#### R
 
 R version 2.15.1 or later is required; the latest version is available from
 
@@ -52,7 +52,7 @@ the following in R:
 ```
 -->
 
-### Other R packages
+#### Other R packages
 
 As an R package, rstan depends on packages
 [Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html) and
@@ -69,7 +69,7 @@ Mainly for Windows users, if Rcpp version is less than 0.10.3, it needs to be in
 in a directory without space. So to avoid any issue that might come up if an old version
 of Rcpp was installed before, just update to the latest version. 
 
-### C++ compiler
+#### C++ compiler
 
 The same as Stan, RStan requires a C++ compiler that can be accessed by R. See
 Stan's manual on how to install a C++ compiler on the platform of interest. In
@@ -101,13 +101,13 @@ cat(hellofun(), '\n')
 If you run the above lines in R and you have C++, you'll get `hello world` to
 appear in your R console.
 
-## How to Install RStan
+### How to Install RStan
 
-### Prerequisites
+#### Prerequisites
 
 Make sure that you have satisfied the prerequisites for installing RStan (see above).  
 
-### Prepare
+#### Prepare
    
 If there is not any version of rstan installed before, skip this step. 
 Otherwise, call `set_cppo('fast')` first and then uninstall rstan (the following
@@ -120,7 +120,7 @@ detach("package:rstan", unload = TRUE)
 remove.packages('rstan') 
 ```
 
-### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
+#### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
 
 To use the latest tools
 
@@ -144,7 +144,7 @@ before proceeding.  Without the architecture and library link, the library will 
 
 Note that the compiler ```clang++``` can be specified instead of ```g++``` in the ```CXX``` definition.
 
-### Install RStan
+#### Install RStan
 
 Currently, RStan is not on [CRAN](http://cran.r-project.org/). Installing this release requires 
 setting up a special repository. 
@@ -168,15 +168,15 @@ and the idea there can be applied to Mac similarly.
 install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
 ```
 
-## How to Use RStan
+### How to Use RStan
 
-### Load rstan
+#### Load rstan
 The package names is rstan, so we need to use `library(rstan)` to load the package. 
 ```text
 library(rstan) 
 ```
 
-### Set up optimization level for compiling C++ code
+#### Set up optimization level for compiling C++ code
 
 For a Stan model, RStan generates C++ code and compiles it. The optimization level
 of how to compile the C++ code can be changed through function `set_cppo` in package rstan.
@@ -197,7 +197,7 @@ Once `set_cppo` is called, it will take effects until another call with differen
 optimization level.  So do not forget to set the optimization level back to `fast`, which
 we suggest, after for example setting it to `debug`. 
  
-### Example 1: Eight Schools
+#### Example 1: Eight Schools
 
 This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
@@ -277,10 +277,10 @@ plot(fit2)
 la <- extract(fit2, permuted = TRUE) # return a list of arrays 
 mu <- la$mu 
 
-## return an array of three dimensions: iterations, chains, parameters 
+### return an array of three dimensions: iterations, chains, parameters 
 a <- extract(fit2, permuted = FALSE) 
 
-## use S3 functions as.array (or as.matrix) on stanfit objects
+### use S3 functions as.array (or as.matrix) on stanfit objects
 a2 <- as.array(fit2)
 m <- as.matrix(fit2)
 ```
@@ -346,7 +346,7 @@ fit <- stan(file = '8schools.stan', data = c("J", "y", "sigma_y"),
 ```
  
 
-### Example 2: Rats
+#### Example 2: Rats
 
 The Rats example is also a popular example. For example, we can find the
 [OpenBUGS](http://www.openbugs.info) version from
@@ -386,7 +386,7 @@ rats_dat <- list(N = nrow(y), T = ncol(y),
 rats_fit <- stan(file = 'rats.stan', data = rats_dat, verbose = FALSE)
 ```
 
-### Sample multiple chains in parallel
+#### Sample multiple chains in parallel
 
 [*Warning: The ```parallels``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libs may be used.*]
 
@@ -418,7 +418,7 @@ To collect the results back into a single Stan fit object for inference, use:
 fit <- sflist2stanfit(sflist)
 ```
 
-## Need More Help
+### More Help
 
 More details about RStan can be found in the documentation including the vignette of package rstan. 
 For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
@@ -435,7 +435,7 @@ it is important to provide enough information such as the following:
   * version of the C++ compiler, for example, using `g++ -v` to obtain this if `gcc` is used
   * information about R by using function `sessionInfo` in R 
 
-## Reference
+### References
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
   * The Stan Development Team (2013).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.0.1/stan-reference-2.0.1.pdf).  
