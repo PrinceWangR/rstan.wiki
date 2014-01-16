@@ -128,7 +128,9 @@ remove.packages('rstan')
 
 #### Special Steps for Windows Users
 
-This might not be necessary, but it's possible that your configuration has been tweaked by another program.  If you are having trouble installing, you can try to do this from R:
+This might not be necessary, but it's possible that your configuration has been tweaked by another program.  In which case, you can try one of the following two options.
+
+*Option 1* If you are having trouble installing, you can try to do this from R:
 
 ```
 > Sys.getenv("HOME")
@@ -136,6 +138,19 @@ This might not be necessary, but it's possible that your configuration has been 
 ```
 
 This will show you where your home directory is and in that directory you should find a subdirectory `.R` and a file in that subdirectory `.R/Makevars`.  If there is such a file, you want to make sure to (a) remove the `-g` option (just delete it), as it will cause the Windows compiler to blow out creating debug information you don't need, and (b) change the option `-O0` to `-O3` (that first character is the letter O).
+
+*Option 2*
+Replace the install instructions below with this
+```
+Sys.setenv(R_MAKEVARS_USER = "foobar")
+options(repos = c(getOption("repos"), rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
+install.packages('rstan', type = 'source')
+Sys.unsetenv("R_MAKEVARS_USER")
+library(rstan)
+set_cppo("fast")
+```
+
+This temporariliy redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  
 
 #### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
 
