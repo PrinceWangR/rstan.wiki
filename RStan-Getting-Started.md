@@ -126,6 +126,17 @@ detach("package:rstan", unload = TRUE)
 remove.packages('rstan') 
 ```
 
+#### Special Steps for Windows Users
+
+This might not be necessary, but it's possible that your configuration has been tweaked by another program.  If you are having trouble installing, you can try to do this from R:
+
+```
+> Sys.getenv("HOME")
+[1] "/Users/carp"
+```
+
+This will show you where your home directory is and in that directory you should find a subdirectory `.R` and a file in that subdirectory `.R/Makevars`.  If there is such a file, you want to make sure to (a) remove the `-g` option (just delete it), as it will cause the Windows compiler to blow out creating debug information you don't need, and (b) change the option `-O0` to `-O3` (that first character is the letter O).
+
 #### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
 
 To use the latest tools
@@ -148,7 +159,11 @@ CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
 
 before proceeding.  Without the architecture and library link, the library will build but can't be linked to R.  
 
-Note that the compiler ```clang++``` can be specified instead of ```g++``` in the ```CXX``` definition.
+If you're having trouble finding `~/`, it's the directory returned by the R command `Sys.getenv("HOME")`.
+The directory `.R` will not display in the finder because it starts with a dot, so you will need to type the path in directly into a text editor to open it.
+
+The compiler `clang++` can be specified instead of ```g++``` in the ```CXX``` definition; it compiles much faster than `g++`
+
 
 #### Install RStan
 
