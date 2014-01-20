@@ -175,10 +175,22 @@ so that its content is exactly
 CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
 ```
 
-before proceeding.  Without the architecture and library link, the library will build but can't be linked to R.  
+before proceeding.  Without the architecture and library link, the library will build but can't be linked to R. 
 
 If you're having trouble finding `~/`, it's the directory returned by the R command `Sys.getenv("HOME")`.
 The directory `.R` will not display in the finder because it starts with a dot, so you will need to type the path in directly into a text editor to open it.
+
+One way you can achieve this is to execute this from within R:
+```text
+if (!file.exists("~/.R/Makevars")) {
+  cat('CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++\n
+       CXXFLAGS="-mtune=native  -O3 -Wall -pedantic -Wconversion"\n', 
+       file="~/.R/Makevars");
+} else {
+   file.show("~/.R/Makevars");
+}
+```
+If the `Makevars` file already exists, its content will be displayed and you can decide whether to run the `cat` part of the above command and destroy the existing `Makevars` file.
 
 The compiler `clang++` can be specified instead of ```g++``` in the ```CXX``` definition; it compiles much faster than `g++`
 
