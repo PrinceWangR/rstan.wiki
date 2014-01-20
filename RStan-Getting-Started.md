@@ -132,7 +132,7 @@ This might not be necessary, but it's possible that your configuration has been 
 
 *Option 1* If you are having trouble installing, you can try to do this from R:
 
-```
+```text
 > Sys.getenv("HOME")
 [1] "/Users/carp"
 ```
@@ -141,16 +141,19 @@ This will show you where your home directory is and in that directory you should
 
 *Option 2*
 Replace the install instructions below with this
-```
+```text
 Sys.setenv(R_MAKEVARS_USER = "foobar")
 options(repos = c(getOption("repos"), rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
 install.packages('rstan', type = 'source')
 Sys.unsetenv("R_MAKEVARS_USER")
+```
+
+This temporariliy redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  When loading, make sure to set the C++ compiler options to the fast mode, as in
+```text
 library(rstan)
 set_cppo("fast")
 ```
 
-This temporariliy redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  
 
 #### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
 
