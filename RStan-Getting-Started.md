@@ -400,8 +400,8 @@ fit <- stan(file = '8schools.stan', data = c("J", "y", "sigma_y"),
 #### Example 2: Rats
 
 The Rats example is also a popular example. For example, we can find the
-[OpenBUGS](http://www.openbugs.info) version from
-[here](http://www.openbugs.info/Examples/Rats.html), which originally is from
+[OpenBUGS](http://www.openbugs.net) version from
+[here](http://www.openbugs.net/Examples/Rats.html), which originally is from
 Gelfand _et al_ (1990). 
 The data are about the growth of 30 rats weekly for five weeks. 
 In the following table, we list the data, in which we use `x` to denote the dates
@@ -494,6 +494,6 @@ it is important to provide enough information such as the following:
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
   * [BUGS](http://www.mrc-bsu.cam.ac.uk/bugs/)
-  * [OpenBUGS](http://www.openbugs.info/w/FrontPage)
+  * [OpenBUGS](http://www.openbugs.net/w/FrontPage)
   * [JAGS](http://mcmc-jags.sourceforge.net/)
   * [Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html)
