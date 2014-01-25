@@ -9,7 +9,7 @@ All install instructions below are for the latest version of RStan.
 
 RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
 
-  * [Prerequisites to installing RStan](RStan-Getting-Started#prerequisites)
+  * [Prerequisites for installing RStan](RStan-Getting-Started#prerequisites)
   * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
   * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
 
