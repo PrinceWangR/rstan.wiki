@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.1.0_  &nbsp; <small>(27 Dec 2013)</small>
+### Latest Version: _2.1.1_  &nbsp; <small>(9 Deb 2014)</small>
 
 All install instructions below are for the latest version of RStan.
 
