@@ -2,6 +2,23 @@ This page describes the installation procedure for RStan on Mac OS X.
 
 ### Step 1.  Install R
 
+* Go to [Download R](http://cran.r-project.org/mirrors.html)
+
+* Choose a mirror and click on it; you can go straight to the [0-cloud CRAN mirror](http://cran.rstudio.com), which is maintained by the RStudio project
+
+* Click on the link under the bullet item **Download R for (Mac) OS X**
+
+* Click on the link **R-3.<i>minor.patch</i>.pkg (latest version)** (for some value of <i>minor.patch</i>) to download the latest R package binary
+
+* Navigate to the package download in the finder (available through the download link at the upper right of Safari), and click on the .pkg file
+
+* Follow the instructions;  all defaults are OK for RStan.
+
+* Proceed to Step 2, Install C++ Toolchain
+
+
+&nbsp;
+
 ### Step 2.  Install C++ Toolchain
 
 The simplest way to install a complete C++ toolchain for Mac OS is to use an official Xcode release from Apple. 
@@ -17,14 +34,14 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 * Type __command + space__ to open Spotlight;
 * In the upper right of your screen, where Spotlight opens, enter __xcode__ into the search box;
 * If Xcode does not pop up under "Applications" heading, you do not have Xcode installed
-    * Proceed to Step 2.3, Installing Xcode
+    * Proceed to Step 2.3, Install Xcode
 * If Xcode does pop up under "Applications", make sure you have the latest version
     * click __command + space__ to open Spotlight
     * enter enter __app store__ into search box for Spotlight in upper right of your screen
     * click on __App Store__ under Applications to open
     * in App Store, click on __Updates__ menu item (below blue downarrow)
     * if Xcode has an update, click to install
-* Proceed to Step 3, Installing RStan
+* Proceed to Step 3, Install RStan
 
 #### Step 2.3.  Install Xcode
 
@@ -38,12 +55,32 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 
 * Click through the installer;  using all default options is fine for Stan
 
-* Proceed to Step 3, Installing RStan
+* Proceed to Step 3, Install RStan
 
-##### Else if you are running OS X 10.7 "Lion" or Mac OS X 10.6 "Snow Leopard"
+##### For OS X 10.7 "Lion" or Mac OS X 10.6 "Snow Leopard"
 
-* Go to [Apple Xcode Page](https://developer.apple.com/xcode/)
-If you have a recent version of 
+This is a much more involved process which requires you to register as an Apple Developer, find the appropriate version of Xcode, install it, and then open it to manually install the Command-Line Tools.
+
+* If you are not registered as a developer, click the following link and follow the instructions:
+    * [Register as an Apple Developer](https://developer.apple.com/register/index.action)
+
+* Go to the [Apple Xcode Page](https://developer.apple.com/xcode/)
+
+* Scroll down to the link after "past versions", and click on __View Downloads__
+
+* If you are not logged in to the Developer site with your Apple ID, do so
+
+* Select the latest Xcode 4.x version available and install it
+
+* Install command-line tools, which you will need to run RStan
+    * Open Xcode (see Step 2.2 above)
+    * Select menu item **Xcode**, option **Preferences**
+    * Click on **Downloads** tab on top
+    * Click on *Install* button next to Command Line Tools
+
+* Proceed to Step 3, Install RStan
+
+&nbsp;
 
 ### Step 3.  Install RStan
 
