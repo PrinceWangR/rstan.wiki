@@ -134,7 +134,7 @@ This is a much more involved process which requires you to register as an Apple 
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Run the following install script.
+* Run the following install script, which will ask you to select a CRAN mirror.  
 
 ```
 install_rstan <- function() {
