@@ -2,6 +2,8 @@ This page describes the installation procedure for RStan on Mac OS X.
 
 ### Step 1.  Install or Upgrade R
 
+If you already have R installed to your liking, proceed to Step 2, Install C++ Toolchain.
+
 #### Step 1.1:  Check if R is already installed
 
 * Type __command + space__ to open Spotlight.
@@ -13,9 +15,13 @@ This page describes the installation procedure for RStan on Mac OS X.
 
 * Under the R menu item, click on **Check for R Updates**.
 * If the response after the prompt is "Your version of R is up to date", proceed to Step 2, Install C++ Toolchain.
-* These are very primitive instructions that require you to re-install all of your applications;  suggestions for better approaches would be greatly appreciated (send to stan-dev@mc-stan.org).  
+* These are very primitive instructions that require you to re-install all of your applications;  suggestions for better approaches would be greatly appreciated (send to stan-dev@mc-stan.org):
+    * To uninstall R, follow the official instructions, [Uninstalling R under OS X](http://cran.r-project.org/doc/manuals/R-admin.html#Uninstalling-under-OS-X)
+    * Proceed to Step 1.3, Install R. 
 
 #### Step 1.3:  Install R
+
+The rather terse official instructions on [Installing R under OS X](http://cran.r-project.org/doc/manuals/R-admin.html#Installing-R-under-OS-X).  This is an expanded version.
 
 * Go to the official [Download R page](http://cran.r-project.org/mirrors.html).
 
@@ -27,7 +33,7 @@ This page describes the installation procedure for RStan on Mac OS X.
 
 * Navigate to the package download in the finder (available through the download link at the upper right of Safari), and click on the .pkg file.
 
-* Follow the instructions;  all defaults are OK for RStan.
+* Follow the instructions;  all defaults are OK for RStan, but you probably want the GUI to make your life easier in the future for things like checking for updates.
 
 * Proceed to Step 2, Install C++ Toolchain.
 
@@ -46,6 +52,8 @@ RStudio is an interactive development environment (IDE) for R.
 &nbsp;
 
 ### Step 2.  Install C++ Toolchain
+
+If you already have a C++ compiler and GNU-compatible version make installed that you are happy with, proceed to Step 3, Install RStan. 
 
 The simplest way to install a complete C++ toolchain for Mac OS is to use an official Xcode release from Apple. 
 
