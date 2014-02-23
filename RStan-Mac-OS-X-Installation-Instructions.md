@@ -152,7 +152,7 @@ install_rstan <- function() {
   set_cppo("fast")
   if (any(grepl("^darwin", R.version$os, ignore.case = TRUE))) {
     system("echo 'CC=clang' >> ~/.R/Makevars")
-    system("echo 'CXX=clang++' >> ~/.R/Makevars")
+    system("echo 'CXX=clang++ -stdlib=libstdc++' >> ~/.R/Makevars")
   }
   return(invisible(NULL))
 }
