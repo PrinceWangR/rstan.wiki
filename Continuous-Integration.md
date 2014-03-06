@@ -1,0 +1,1 @@
+RStan is build at [travis-ci](https://travis-ci.org/stan-dev/rstan) upon new commit and daily using [Jenkins](http://d1m1s1b1.stat.columbia.edu:8080/job/rstan%20build/).
