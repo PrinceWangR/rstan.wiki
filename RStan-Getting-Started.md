@@ -439,11 +439,12 @@ rats_fit <- stan(file = 'rats.stan', data = rats_dat, verbose = FALSE)
 
 #### Sample multiple chains in parallel
 
-[*Warning: The ```parallels``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libs may be used.*]
+[*Warning: The ```parallel``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libs may be used.*]
 
 To facilitate running multiple chains in parallel, RStan provides function `sflist2stanfit` to consolidate a list of `stanfit` objects for the same model to one `stanfit` object.  But it is the responsibility of users to run multiple chains on a local computer or on a cluster (RStan itself does not implement running multiple chains in parallel: in function `stan`, multiple chains are run sequentially). An example of using function `mclapply` using package parallel is provided in the example section of the document of `sflist2stanfit`. 
 
 ```text
+library(parallel)
 library(rstan)
 example(sflist2stanfit)
 ```
@@ -453,15 +454,16 @@ For example, to run four chains for the model in file `foo.stan` in parallel on 
 ```text
 foo_data <- ...;
 rng_seed <- ...;
+foo <- stan("foo.stan", data=foo_data, chains = 0)
 sflist <- 
   mclapply(1:4, mc.cores = 2, 
-           function(i) stan("foo.stan", data=foo_data, seed = rng_seed, 
+           function(i) stan(fit=foo, data=foo_data, seed = rng_seed, 
                             chains = 1, chain_id = i, refresh = -1))
 ```
 
 The `1:4` indicates how many chains to run, and the `mc.cores` indicates how many cores to use;  as in this example, these don't have to match.  It's important that you use different values for chain ID and that you use `chains=1` in each call.  
 
-If you already have a fit object `previous_fit` for `foo.stan`, you can add `fit=previous_fit` as an argument to `stan()` to avoid the overhead of compiling the model again for each chain.  
+If you already have a fit object (here `foo`) for `foo.stan`, you can specify `fit=foo` as an argument to `stan()` to avoid the overhead of compiling the model again for each chain. By specifying `chains=0` originally, the model compiles but does not draw any samples.
 
 To collect the results back into a single Stan fit object for inference, use:
 
