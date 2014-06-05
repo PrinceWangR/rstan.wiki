@@ -146,13 +146,13 @@ install_rstan <- function() {
   Sys.setenv(R_MAKEVARS_SITE = "foobar")
   options(repos = c(getOption("repos"), 
           rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
-  install.packages(c("inline", "Rcpp"))
+  install.packages(c("inline", "Rcpp"), type = "source")
   install.packages("rstan", type = 'source')
   library(rstan)
   set_cppo("fast")
   if (any(grepl("^darwin", R.version$os, ignore.case = TRUE))) {
-    system("echo 'CC=clang' >> ~/.R/Makevars")
-    system("echo 'CXX=clang++ -stdlib=libstdc++' >> ~/.R/Makevars")
+    cat('CC=clang', 'CXX=clang++ -stdlib=libstdc++', 
+        file = "~/.R/Makevars", sep = "\n", append = TRUE)
   }
   return(invisible(NULL))
 }
