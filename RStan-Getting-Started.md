@@ -143,7 +143,7 @@ This will show you where your home directory is and in that directory you should
 Replace the install instructions below with this
 ```text
 Sys.setenv(R_MAKEVARS_USER = "foobar")
-options(repos = c(getOption("repos"), rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
+options(repos = c(getOption("repos"), rstan = "http://rstan.org/repo/"))
 install.packages('rstan', type = 'source')
 Sys.unsetenv("R_MAKEVARS_USER")
 ```
