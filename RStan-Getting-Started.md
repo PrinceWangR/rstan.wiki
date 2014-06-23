@@ -148,9 +148,7 @@ install.packages('rstan', type = 'source')
 Sys.unsetenv("R_MAKEVARS_USER")
 ```
 
-Warning:  You may get a 403 error due to glitches on the googlecode side;  if that happens, just try again.  
-
-This temporariliy redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  When loading, make sure to set the C++ compiler options to the fast mode, as in
+This temporarily redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  When loading, make sure to set the C++ compiler options to the fast mode, as in
 ```text
 library(rstan)
 set_cppo("fast")
