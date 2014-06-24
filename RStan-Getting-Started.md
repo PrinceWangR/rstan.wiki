@@ -26,198 +26,71 @@ R version 2.15.1 or later is required; the latest version is available from
 
 http://www.r-project.org/ 
 
-Follow the download link, then choose a mirror (we recommend Austria), then
+Follow the download link, then choose a mirror (we recommend http://cran.rstudio.com/ 
+because it redirects to the closest reliable mirror), then
 click on the link for your platform (Windows, Linux, or Mac).  For Windows,
 there is an additional step of choosing the "base" package before the download.
 
 The Linux and Mac versions of the R command-line and GUI should install and
 work with the default configurations.  
 
+#### Toolchain
 
-<!--
-**RStudio**
-
-For [RStudio](http://www.rstudio.org/) users on the Mac platform, the
-environment variable `R_ARCH` might not be set appropriately.   
-For version 0.97.168 or later, this step can be skipped (the safe way is to execute `Sys.getenv('R_ARCH')`
-and see if the result is not empty).  For versions before 0.97.168, 
-it must be set to one of the following values _before installing and
-using Stan_:
-```text
-# for 64-bit RStudio 
-> Sys.setenv(R_ARCH = '/x86_64')
-```
-```text
-# for 32-bit RStudio
-> Sys.setenv(R_ARCH = '/i386')
-```
-If you are unsure whether to use the 32-bit or 64-bit configuration, execute
-the following in R: 
-```text
-> .Platform$r_arch
-```
--->
-
-#### Other R packages
-
-As an R package, rstan depends on packages
-[Rcpp](http://cran.r-project.org/web/packages/Rcpp/index.html) and
-[inline](http://cran.r-project.org/web/packages/inline/index.html).
-So before
-installing rstan, these packages need to be installed as the following R code
-shows. 
-```text
-install.packages('inline')
-install.packages('Rcpp')
-```
-
-Mainly for Windows users, if Rcpp version is less than 0.10.3, it needs to be installed 
-in a directory without space. So to avoid any issue that might come up if an old version
-of Rcpp was installed before, just update to the latest version. 
-
-#### C++ compiler
-
-The same as Stan, RStan requires a C++ compiler that can be accessed by R. See
-Stan's manual on how to install a C++ compiler on the platform of interest. In
-short, a C++ compiler for Mac/Windows/Linux can be obtained using the following
-information. 
-
-  * *Mac:* Xcode from Apple, for Mac OS X 10.7 ("Lion") or later:  https://developer.apple.com/xcode/  <br/> Xcode's Command Line Tools option needs to be installed. If using an installer application, it should be an option in the install process. If installed via the App Store, it is available under the downloads tab in Xcode's preferences. <br /> An alternative distribution of the C++ compiler tools, available for OS X 10.6 ("Snow Leopard") or later, is available from https://github.com/kennethreitz/osx-gcc-installer/
-
-  * *Windows:*  [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
-
-  * *Linux:* GCC or Clang. Generally it is easy to use a package management tool in your Linux distribution such as _apt_ on Debian (or Debian based) and _yum_ on Fedora (or Fedora based). For example, use `apt-get install build-essential` on Debian.
-
-We can use the following R code to see if there is a C++ compiler that can be
-used by R. 
-```text
-# using library inline to compile a C++ code on the fly
-library(inline) 
-library(Rcpp)
-src <- ' 
-  std::vector<std::string> s; 
-  s.push_back("hello");
-  s.push_back("world");
-  return Rcpp::wrap(s);
-'
-hellofun <- cxxfunction(body = src, includes = '', plugin = 'Rcpp', verbose = FALSE)
-cat(hellofun(), '\n') 
-```
-
-If you run the above lines in R and you have C++, you'll get `hello world` to
-appear in your R console.
+* For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
+* For Windows, see [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
+* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
 
 ### How to Install RStan
 
-#### Prerequisites
+* Open R (either the R GUI, in the terminal using command R, or by opening the RStudio application).
 
-Make sure that you have satisfied the prerequisites for installing RStan (see above).  
+* Set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
 
-#### Prepare
-   
-If there is not any version of rstan installed before, skip this step. 
-Otherwise, call `set_cppo('fast')` first and then uninstall rstan (the following
-code can be used.) 
-
-```text
-library(rstan)
-set_cppo('fast')
-detach("package:rstan", unload = TRUE)
-remove.packages('rstan') 
+```
+Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-#### Special Steps for Windows Users
+* Run the following install script in R, which will ask you to select a CRAN mirror.  
 
-This might not be necessary, but it's possible that your configuration has been tweaked by another program.  In which case, you can try one of the following two options.
-
-*Option 1* If you are having trouble installing, you can try to do this from R:
-
-```text
-> Sys.getenv("HOME")
-[1] "/Users/carp"
 ```
+install_rstan <- function(multiarch = FALSE) {
+  on.exit(Sys.unsetenv("R_MAKEVARS_USER"))
+  on.exit(Sys.unsetenv("R_MAKEVARS_SITE"), add = TRUE)
 
-This will show you where your home directory is and in that directory you should find a subdirectory `.R` and a file in that subdirectory `.R/Makevars`.  If there is such a file, you want to make sure to (a) remove the `-g` option (just delete it), as it will cause the Windows compiler to blow out creating debug information you don't need, and (b) change the option `-O0` to `-O3` (that first character is the letter O).
+  try(remove.packages("rstan"), silent = TRUE)
+  Sys.setenv(R_MAKEVARS_USER = "foobar")
+  Sys.setenv(R_MAKEVARS_SITE = "foobar")
+  install.packages(c("inline", "Rcpp"), type = "source")
+  library(inline) 
+  library(Rcpp)
+  src <- ' 
+    std::vector<std::string> s; 
+    s.push_back("hello");
+    s.push_back("world");
+    return Rcpp::wrap(s);
+  '
+  hellofun <- cxxfunction(body = src, includes = '', plugin = 'Rcpp', verbose = FALSE)
+  test <- try(hellofun())
+  if(inherits(test, "try-error")) stop("hello world failed; ask for help on Rcpp list")
 
-*Option 2*
-Replace the install instructions below with this
-```text
-Sys.setenv(R_MAKEVARS_USER = "foobar")
-options(repos = c(getOption("repos"), rstan = "http://rstan.org/repo/"))
-install.packages('rstan', type = 'source')
-Sys.unsetenv("R_MAKEVARS_USER")
-```
-
-This temporarily redirects R to use a non-existent file `foobar` instead of the default `Makevars` in the `.R` directory.  This approach is kinder to other R programs that may have had you tweak the `Makevars` file in a different way.  When loading, make sure to set the C++ compiler options to the fast mode, as in
-```text
-library(rstan)
-set_cppo("fast")
-```
-
-
-#### Special Steps for Xcode 5.0.1 + R 3.0.2 + Mac OS X 10.9 (Mavericks)
-
-To use the latest tools
-
-* Mac OS X version 10.9 (aka Mavericks), 
-* Xcode toolset version 5.0.1 including the latest command-line tools for Mavericks (now a separate download from Xcode), and 
-* R version 3.0.2 (installed in the usual way from the precompiled binary ```.pkg``` file), 
-
-You need to create or edit the file
-
-```text
-~/.R/Makevars
-```
-
-so that its content is exactly
-
-```text
-CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++
-```
-
-before proceeding.  Without the architecture and library link, the library will build but can't be linked to R. 
-
-If you're having trouble finding `~/`, it's the directory returned by the R command `Sys.getenv("HOME")`.
-The directory `.R` will not display in the finder because it starts with a dot, so you will need to type the path in directly into a text editor to open it.
-
-One way you can achieve this is to execute this from within R:
-```text
-if (!file.exists("~/.R/Makevars")) {
-  cat('CXX=g++ -arch x86_64 -ftemplate-depth-256 -stdlib=libstdc++\n
-       CXXFLAGS="-mtune=native  -O3 -Wall -pedantic -Wconversion"\n', 
-       file="~/.R/Makevars");
-} else {
-   file.show("~/.R/Makevars");
+  options(repos = c(getOption("repos"), 
+          rstan = "http://rstan.org/repo/"))
+  if(multiarch) install.packages("rstan", type = 'source', INSTALL_opts = '--merge-multiarch')
+  else install.packages("rstan", type = 'source')
+  library(rstan)
+  set_cppo("fast")
+  if (any(grepl("^darwin", R.version$os, ignore.case = TRUE))) {
+    cat('CC=clang', 'CXX=clang++ -arch x86_64 -ftemplate-depth-256', 
+        file = "~/.R/Makevars", sep = "\n", append = TRUE)
+  }
+  return(invisible(NULL))
 }
+install_rstan() # possibly with multiarch = TRUE, see below
 ```
-If the `Makevars` file already exists, its content will be displayed and you can decide whether to run the `cat` part of the above command and destroy the existing `Makevars` file.
-
-The compiler `clang++` can be specified instead of ```g++``` in the ```CXX``` definition; it compiles much faster than `g++`
-
-
-#### Install RStan
-
-Currently, RStan is not on [CRAN](http://cran.r-project.org/). Installing this release requires 
-setting up a special repository. 
-
-<!--
-Sys.setenv(R_MAKEVARS_USER='')
--->
-```text
-options(repos = c(getOption("repos"), rstan = "http://rstan.org/repo/"))
-install.packages('rstan', type = 'source')
-```
-
-After the new version of RStan is installed, please restart R. 
-
-In addition, for some operating systems such as Windows, if both 32-bit and 64-bit of RStan 
-needs to be installed (for example, on some Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), `--merge-multiarch` needs to be added to `install.packages`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored. 
+For some operating systems such as Windows, if both 32-bit and 64-bit of RStan 
+needs to be installed (for example, on some Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), call `install_rstan(TRUE)`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored. 
 Information regarding 32-bit or 64-bit version of R for windows can be found at [R for Windows FAQ](http://cran.r-project.org/bin/windows/base/rw-FAQ.html#Should-I-run-32_002dbit-or-64_002dbit-R_003f)
 and the idea there can be applied to Mac similarly. 
-
-```text
-install.packages('rstan', type = 'source', INSTALL_opts = "--merge-multiarch")
-```
 
 ### How to Use RStan
 
@@ -226,27 +99,6 @@ The package names is rstan, so we need to use `library(rstan)` to load the packa
 ```text
 library(rstan) 
 ```
-
-#### Set up optimization level for compiling C++ code
-
-For a Stan model, RStan generates C++ code and compiles it. The optimization level
-of how to compile the C++ code can be changed through function `set_cppo` in package rstan.
-In general, we suggest using the `fast` mode as indicated by the following first example.  
-And to make debug easier, mode `debug` can be used. More details can be found in the documentation.
-
-```text
-library(rstan)
-set_cppo("fast")  # for best running speed
-```
-
-```text
-library(rstan)
-set_cppo('debug') # make debug easier
-```
-
-Once `set_cppo` is called, it will take effects until another call with different
-optimization level.  So do not forget to set the optimization level back to `fast`, which
-we suggest, after for example setting it to `debug`. 
  
 #### Example 1: Eight Schools
 
@@ -439,14 +291,14 @@ rats_fit <- stan(file = 'rats.stan', data = rats_dat, verbose = FALSE)
 
 #### Sample multiple chains in parallel
 
-[*Warning: The ```parallel``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libs may be used.*]
+[*Warning: The ```parallel``` library is only able to use a single core on Windows, and thus does not provide any parallelization opportunity.  Other parallel libraries may be used.*]
 
 To facilitate running multiple chains in parallel, RStan provides function `sflist2stanfit` to consolidate a list of `stanfit` objects for the same model to one `stanfit` object.  But it is the responsibility of users to run multiple chains on a local computer or on a cluster (RStan itself does not implement running multiple chains in parallel: in function `stan`, multiple chains are run sequentially). An example of using function `mclapply` using package parallel is provided in the example section of the document of `sflist2stanfit`. 
 
 ```text
 library(parallel)
 library(rstan)
-example(sflist2stanfit)
+example(sflist2stanfit, run.dontrun = TRUE)
 ```
 
 For example, to run four chains for the model in file `foo.stan` in parallel on two cores, use:
