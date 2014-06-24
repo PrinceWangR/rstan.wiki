@@ -55,6 +55,6 @@ $ Rscript runRunitTests.R
 
 # Release rstan (for rstan maintainers/developers) 
 
-Currently, the source package for rstan is at [google stan wiki repo](http://code.google.com/p/rstan-repo/source/checkout?repo=wiki).  So to release a new version of rstan, we need to do the following:
+Currently, the source package for rstan is at rstan.org. So to release a new version of rstan, we need to do the following:
 * upload the gzip package of the new version
-* update file [PACKAGES](http://wiki.rstan-repo.googlecode.com/git/src/contrib/PACKAGES) and [PACKAGES.gz](http://wiki.rstan-repo.googlecode.com/git/src/contrib/PACKAGES.gz) with the new version number.
+* update file [PACKAGES](http://rstan.org/repo/src/contrib/PACKAGES) and [PACKAGES.gz](http://rstan.org/reposrc/contrib/PACKAGES.gz) with the new version number.
