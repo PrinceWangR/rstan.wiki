@@ -57,4 +57,4 @@ $ Rscript runRunitTests.R
 
 Currently, the source package for rstan is at rstan.org. So to release a new version of rstan, we need to do the following:
 * upload the gzip package of the new version
-* update file [PACKAGES](http://rstan.org/repo/src/contrib/PACKAGES) and [PACKAGES.gz](http://rstan.org/reposrc/contrib/PACKAGES.gz) with the new version number.
+* update file [PACKAGES](http://rstan.org/repo/src/contrib/PACKAGES) and [PACKAGES.gz](http://rstan.org/repo/src/contrib/PACKAGES.gz) with the new version number.
