@@ -20,7 +20,7 @@ If you already have R installed to your liking, proceed to [Step 2, Install C++ 
 * If the response after the prompt is "Your version of R is up to date", proceed to [Step 2, Install C++ Toolchain](#step2).
 * These are very primitive instructions that require you to re-install all of your applications;  suggestions for better approaches would be greatly appreciated (send to stan-dev@mc-stan.org):
     * To uninstall R, follow the official instructions, [Uninstalling R under OS X](http://cran.r-project.org/doc/manuals/R-admin.html#Uninstalling-under-OS-X)
-    * Proceed to [Step 1.3, Install R](#step1_3). 
+    * Proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan). 
 
 <a name="step1_3"></a>
 #### Step 1.3:  Install R
@@ -116,7 +116,7 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 
 * Click through the installer;  using all default options is fine for Stan.
 
-* Proceed to [Install RStan](#step3).
+* Proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan).
 
 ##### For OS X 10.7 "Lion" or Mac OS X 10.6 "Snow Leopard"
 
