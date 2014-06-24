@@ -204,12 +204,9 @@ setting up a special repository.
 Sys.setenv(R_MAKEVARS_USER='')
 -->
 ```text
-options(repos = c(getOption("repos"), rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
+options(repos = c(getOption("repos"), rstan = "http://rstan.org/repo/"))
 install.packages('rstan', type = 'source')
 ```
-
-Warning:  You may get a 403 error due to glitches on the googlecode side;  if that happens, just try again.  
-
 
 After the new version of RStan is installed, please restart R. 
 
