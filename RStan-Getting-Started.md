@@ -50,7 +50,7 @@ work with the default configurations.
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Run the following install script in R, which will ask you to select a CRAN mirror.  
+* Run the following install script in R, which may ask you to select a CRAN mirror.  
 
 ```
 install_rstan <- function(multiarch = FALSE) {
