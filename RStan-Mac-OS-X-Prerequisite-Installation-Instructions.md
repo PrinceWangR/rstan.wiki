@@ -1,4 +1,4 @@
-This page describes the installation procedure for RStan on Mac OS X.  
+This page describes the prerequisite installation procedure for RStan on Mac OS X.  
 
 <a name="step1"></a>
 ### Step 1.  Install or Upgrade R
@@ -52,6 +52,23 @@ RStudio is an interactive development environment (IDE) for R.
 * Click on the **64-bit Mac OS install link** under the Recommended for Your System header to download the .dmg installer.
 * Double click on the downloaded RStudio .dmg file and follow the installation instructions.
 
+The environment variable `R_ARCH` might not be set appropriately for versions earlier than 0.97.168.
+For version 0.97.168 or later, this step can be skipped (the safe way is to execute `Sys.getenv('R_ARCH')`
+and see if the result is not empty).  For versions before 0.97.168, it 
+must be set to one of the following values _before installing and using Stan_:
+```text
+# for 64-bit RStudio 
+> Sys.setenv(R_ARCH = '/x86_64')
+```
+```text
+# for 32-bit RStudio
+> Sys.setenv(R_ARCH = '/i386')
+```
+If you are unsure whether to use the 32-bit or 64-bit configuration, execute
+the following in R: 
+```text
+> .Platform$r_arch
+```
 
 &nbsp;
 
@@ -119,42 +136,4 @@ This is a much more involved process which requires you to register as an Apple 
     * Click on **Downloads** tab on top.
     * Click on *Install* button next to Command Line Tools.
 
-* Proceed to [Step 3, Install RStan](#step3)
-
 &nbsp;
-
-<a name="step3"></a>
-### Step 3.  Install RStan
-
-* Open R (either the R GUI, in the terminal using command R, or by opening the RStudio application).
-
-* Set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
-
-```
-Sys.setenv(MAKEFLAGS = "-j4") 
-```
-
-* Run the following install script, which will ask you to select a CRAN mirror.  
-
-```
-install_rstan <- function() {
-  on.exit(Sys.unsetenv("R_MAKEVARS_USER"))
-  on.exit(Sys.unsetenv("R_MAKEVARS_SITE"), add = TRUE)
-
-  try(remove.packages("rstan"), silent = TRUE)
-  Sys.setenv(R_MAKEVARS_USER = "foobar")
-  Sys.setenv(R_MAKEVARS_SITE = "foobar")
-  options(repos = c(getOption("repos"), 
-          rstan = "http://wiki.rstan-repo.googlecode.com/git/"))
-  install.packages(c("inline", "Rcpp"), type = "source")
-  install.packages("rstan", type = 'source')
-  library(rstan)
-  set_cppo("fast")
-  if (any(grepl("^darwin", R.version$os, ignore.case = TRUE))) {
-    cat('CC=clang', 'CXX=clang++ -stdlib=libstdc++', 
-        file = "~/.R/Makevars", sep = "\n", append = TRUE)
-  }
-  return(invisible(NULL))
-}
-install_rstan()
-```
