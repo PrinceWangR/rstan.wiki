@@ -10,7 +10,7 @@ If you already have R installed to your liking, proceed to [Step 2, Install C++ 
 
 * Type __command + space__ to open Spotlight.
 * In the upper right of your screen, where Spotlight opens, enter __r__ into the search box.
-* If R does not pop up under "Applications" heading, you do not have R installed, and you should proceed to [Step 1.3, Install R](#step3).
+* If R does not pop up under "Applications" heading, you do not have R installed, and you should proceed to [Step 1.3, Install R](#step1_3).
 * If R does pop up, click on **R** under "Applications" heading to open the R GUI and proceed to [Step 1.2, Upgrade R](#step1_2).
 
 <a name="step1_2"></a>
@@ -20,7 +20,7 @@ If you already have R installed to your liking, proceed to [Step 2, Install C++ 
 * If the response after the prompt is "Your version of R is up to date", proceed to [Step 2, Install C++ Toolchain](#step2).
 * These are very primitive instructions that require you to re-install all of your applications;  suggestions for better approaches would be greatly appreciated (send to stan-dev@mc-stan.org):
     * To uninstall R, follow the official instructions, [Uninstalling R under OS X](http://cran.r-project.org/doc/manuals/R-admin.html#Uninstalling-under-OS-X)
-    * Proceed to [Step 1.3, Install R](#step3). 
+    * Proceed to [Step 1.3, Install R](#step1_3). 
 
 <a name="step1_3"></a>
 #### Step 1.3:  Install R
@@ -75,7 +75,7 @@ the following in R:
 <a name="step2"></a>
 ### Step 2.  Install C++ Toolchain
 
-If you already have a C++ compiler and GNU-compatible version make installed that you are happy with, proceed to [Step 3, Install RStan](#step3). 
+If you already have a C++ compiler and GNU-compatible version make installed that you are happy with, proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan). 
 
 The simplest way to install a complete C++ toolchain for Mac OS is to use an official Xcode release from Apple. 
 
@@ -99,7 +99,9 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
     * Click on __App Store__ under Applications to open.
     * In App Store, click on __Updates__ menu item (below blue downarrow).
     * If Xcode has an update, click to install.
-* Proceed to [Step 3, Install RStan](#step3).
+* Proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan). 
+   
+
 
 <a name="step2_3"></a>
 #### Step 2.3.  Install Xcode
@@ -114,7 +116,7 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 
 * Click through the installer;  using all default options is fine for Stan.
 
-* Proceed to [Step 3, Install RStan](#step3).
+* Proceed to [Install RStan](#step3).
 
 ##### For OS X 10.7 "Lion" or Mac OS X 10.6 "Snow Leopard"
 
