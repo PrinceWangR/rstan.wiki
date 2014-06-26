@@ -22,7 +22,7 @@ For more information on Stan and its modeling language, see:
 
 #### R
 
-R version 2.15.1 or later is required; the latest version is available from
+R version 2.15.1 or later is required (if you are on a Mac, you may need to reinstall if you upgraded Xcode); the latest version of R is available from
 
 http://www.r-project.org/ 
 
