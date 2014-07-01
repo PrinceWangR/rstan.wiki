@@ -36,11 +36,11 @@ This creates (if necessary) the compiled model foo.so in the R workspace, and, i
 * `foo.mle.fit <- stan_mle(“foo.stan”, algorithm(sub_arguments), parameters_to_save, parameters_to_not_save, init, seed, verbosity)`, actually I'm not sure now how this differs from stan_optimize.  We'll have various bells and whistles but they'll be going into the extractor functions anyway.
 
 ## Extractor functions for mcmc
-* stan_sims_list(foo.fit.multiple)`, returns a named list with one element for each parameters (or generated quantity) returned.
-* stan_sims_array(foo.fit.multiple)`, returns a 3-dimensional array of iterations x chains x scalar parameters
-* stan_sims_matrix(foo.fit.multiple)`, returns a matrix of simulations x scalar parameters.
-* stan_summary(foo.sims.array, quantiles)`, returns a matrix whose rows are scalar parameters and whose columns are "mean", "se_mean", "sd", "quantile_0.1", "quantile_0.5", "quantile_0.9", "n_eff", "R_hat" (here I'm assuming that quantiles=c(.1,.5,.9)).
-* stan_waic_xval(foo.sims.array)`, returns a list of waic, elpd_waic, p_waic, elpd_loo, p_loo, waic_summary_pointwise, waic_summary_total, and waic_summary_se.  (For details of what these are, see the function on page 14-15 of this paper:  http://www.stat.columbia.edu/~gelman/research/unpublished/waic_stan.pdf).  The function will only works if one of the returned parameters in foo.fit.multiple is something called log_lik.  If there is no log_lik, it can return NULL.
+* `stan_sims_list(foo.fit.multiple)`, returns a named list with one element for each parameters (or generated quantity) returned.
+* `stan_sims_array(foo.fit.multiple)`, returns a 3-dimensional array of iterations x chains x scalar parameters
+* `stan_sims_matrix(foo.fit.multiple)`, returns a matrix of simulations x scalar parameters.
+* `stan_summary(foo.sims.array, quantiles)`, returns a matrix whose rows are scalar parameters and whose columns are "mean", "se_mean", "sd", "quantile_0.1", "quantile_0.5", "quantile_0.9", "n_eff", "R_hat" (here I'm assuming that quantiles=c(.1,.5,.9)).
+* `stan_waic_xval(foo.sims.array)`, returns a list of waic, elpd_waic, p_waic, elpd_loo, p_loo, waic_summary_pointwise, waic_summary_total, and waic_summary_se.  (For details of what these are, see the function on page 14-15 of this paper:  http://www.stat.columbia.edu/~gelman/research/unpublished/waic_stan.pdf).  The function will only works if one of the returned parameters in foo.fit.multiple is something called log_lik.  If there is no log_lik, it can return NULL.
 
 To get a sense of what these functions return, consider an example in which the fitted model returns two parameters, alpha which is a scalar, beta which is a 2x4 matrix, and lp__ which is a scalar.  And suppose that we have 4 chains with 500 iterations saved per chain.  Then the above functions will return the following things:
 * stan_sims_list() returns a list with three elements:  "alpha" which is a vector of length 2000, "beta" which is a 2000x2x4 array, and "lp__" which is a vector of length 2000.  The iterations will have been scrambled using the scramble ordering saved in the object foo.fit.multiple.
