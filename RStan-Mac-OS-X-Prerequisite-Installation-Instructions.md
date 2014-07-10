@@ -108,34 +108,44 @@ The simplest way to install a complete C++ toolchain for Mac OS is to use an off
 
 ##### For OS X 10.9 "Mavericks" or OS X 10.8 "Mountain Lion"
 
-* Go to [Apple Xcode Page](https://developer.apple.com/xcode/).
-
-* Click on button __View in Mac App Store__.  This will open the "Mac App Store Preview" page in your browser and also the Xcode page in iTunes. 
-
-* From the Xcode page in iTunes, click the install button, which should be labeled __Free__.
-
-* Click through the installer;  using all default options is fine for Stan.
+* Open "App Store" application 
+ 
+* Searach for 'xcode', choose Xcode, and follow its steps to install Xcode (using all default options is fine for Stan).
 
 * Proceed to [Install RStan](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started#how-to-install-rstan).
 
 ##### For OS X 10.7 "Lion" or Mac OS X 10.6 "Snow Leopard"
 
-This is a much more involved process which requires you to register as an Apple Developer, find the appropriate version of Xcode, install it, and then open it to manually install the Command-Line Tools.
+This is a much more involved process which requires you to register as an Apple Developer, find the appropriate version of Xcode and the Command-Line Tools, and install it.
 
 * If you are not registered as a developer, click on [Register as an Apple Developer](https://developer.apple.com/register/index.action) and follow the instructions to register;  you will need an Apple ID.
 
-* Go to the [Apple Xcode Page](https://developer.apple.com/xcode/).
-
-* Scroll down to the link after "past versions", and click on __View Downloads__.
+* Go to the [Downloads Page for Developers](https://developer.apple.com/downloads/)
 
 * If you are not logged in to the Developer site with your Apple ID, do so.
 
-* Select the latest Xcode 4.<i>minor</i> version available and install it.
+* Select the latest available version of Xcode and install it. For example, as of July 10, 2014, for "Lion",
+  it is "Xcode 4.6.3". But for "Snow Leopard", it is "Xcode 3.2.6 and iOS SDK 4.3 for Snow Leopard". 
 
-* Install command-line tools, which you will need to run RStan
-    * Open Xcode (see Step 2.2 above).
-    * Select menu item **Xcode**, option **Preferences**.
-    * Click on **Downloads** tab on top.
-    * Click on *Install* button next to Command Line Tools.
+* Install command-line tools if they are not done with installing Xcode 
+    - check out if the command-line tools are available to R by using the following R code
+    ```
+    > system('clang++ -v')
+    ```
+
+    If the command-line tools are installed, the above command would print
+    the version of clang C++ compiler.  If not installed, the output from the
+    above code looks like 
+
+    ```
+    > system('clang++ -v')
+    /bin/sh: clang++: command not found
+    ```
+   - install the command-line tools if they are not installed 
+
+    Go to the [Downloads Page for Developers](https://developer.apple.com/downloads/) again. 
+    Find the latest "Command Line Tools" for your verion of Mac OS X. For
+    example, for OS X Lion, it would be 
+    "Command Line Tools (OS X Lion) for Xcode - April 2013" (updated on July 10, 2014). 
 
 &nbsp;
