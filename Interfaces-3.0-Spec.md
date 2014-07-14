@@ -1,4 +1,5 @@
-# Andrew / Bob proposal 
+Original proposal from Andrew and Bob:
+
 https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 
 ## Some of the intermediate objects we will need
