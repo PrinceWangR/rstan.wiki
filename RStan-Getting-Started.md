@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.3.0_  &nbsp; <small>(23 Jun 2014)</small>
+### Latest Version: _2.4.0_  &nbsp; <small>(21 July 2014)</small>
 
 All install instructions below are for the latest version of RStan.
 
@@ -54,12 +54,8 @@ Sys.setenv(MAKEFLAGS = "-j4")
 
 ```
 source('http://mc-stan.org/rstan/install.R', echo = TRUE, max.deparse.length = 2000)
-install_rstan() # possibly with multiarch = TRUE, see below
+install_rstan()
 ```
-
-#### Installation Notes
-
-* **32-bit and 64-bit versions** For some operating systems such as Windows, if both 32-bit and 64-bit of RStan needs to be installed (for example, on some Mac if both R 32-bit GUI (R.app) and 64-bit GUI (R64.app) are used), call `install_rstan(TRUE)`. If you are not sure you need both of them or if you are using RStudio, chances are this option is not needed and this part of instruction can be ignored.  Information regarding 32-bit or 64-bit version of R for windows can be found at [R for Windows FAQ](http://cran.r-project.org/bin/windows/base/rw-FAQ.html#Should-I-run-32_002dbit-or-64_002dbit-R_003f) and the idea there can be applied to Mac similarly. 
 
 * **Restart** You may need to restart R after the installation.
 
