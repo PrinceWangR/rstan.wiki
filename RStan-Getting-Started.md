@@ -295,7 +295,7 @@ fit <- sflist2stanfit(sflist)
 More details about RStan can be found in the documentation including the vignette of package rstan. 
 For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
 and S4 class `stanfit`.  
-And see Stan's manual for details about Stan and Stan modeling language.
+And see <a href="http://mc-stan.org/manual.html">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
 
 In addition, the [Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)
 can be used to discuss the use of Stan, post examples or ask questions about (R)Stan. When help is needed,
