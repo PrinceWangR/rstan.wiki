@@ -3,15 +3,15 @@ Original proposal from Andrew and Bob:
 https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 
 ## Some of the intermediate objects we will need
-* foo.stan [Stan program:  a text file]
-* foo.so [compiled model:  a dynamic shared object that exists in the R workspace]
-* foo.rda [compiled model:  stored as a file in the working directory for R, or maybe in a library directory of compiled Stan models]
-* foo.instantiated [instantiated model:  I assume this is a dynamic shared object too, it is created by putting the data into the compiled model]
-* foo.adapt [adaptation information for 1 chain:  a stan object of some sort]
-* foo.fit.single [fitted model for 1 chain]
-* foo.fit.multiple [fitted model for multiple chains]
-* foo.fit [fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit]
-* foo.mle.fit [fitted model from Stan's point estimation]
+* `foo.stan` Stan program:  a text file or string in R
+* `foo.so`/`foo.dll` compiled model:  a shared object/dynamic linked library file that can be linked from R
+* `foo.rda` serialized model:  stored as a file (default to the working directory for R)
+* `foo.instantiated` instantiated model:  I assume this is a dynamic shared object too, it is created by putting the data into the compiled model
+* `foo.adapt` adaptation information for 1 chain:  a stan object of some sort
+* `foo.fit.single` fitted model for 1 chain
+* `foo.fit.multiple` fitted model for multiple chains
+* `foo.fit` fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit
+* `foo.mle.fit` fitted model from Stan's point estimation
 
 ## Main low-level functions
 * `foo.so <- stan_compile(“foo.stan”, boost_lib, eigen_lib, verbosity)`:  returns a compiled Stan program
