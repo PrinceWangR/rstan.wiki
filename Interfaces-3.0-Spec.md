@@ -3,15 +3,23 @@ Original proposal from Andrew and Bob:
 https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 
 ## Some of the intermediate objects we will need
-* `foo.stan` Stan program:  a text file or string in R
-* `foo.so`/`foo.dll` compiled model:  a shared object/dynamic linked library file that can be linked from R
-* `foo.rda` serialized model:  stored as a file (default to the working directory for R)
-* `foo.instantiated` instantiated model:  I assume this is a dynamic shared object too, it is created by putting the data into the compiled model
-* `foo.adapt` adaptation information for 1 chain:  a stan object of some sort
-* `foo.fit.single` fitted model for 1 chain
-* `foo.fit.multiple` fitted model for multiple chains
-* `foo.fit` fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit
-* `foo.mle.fit` fitted model from Stan's point estimation
+* `foo.stan` Stan program:  text file (or string in R?)
+* `foo.so` (Windows: `foo.dll`) compiled model:  a shared object (Windows: dynamic linked library) file
+* `foo.instantiated` model instance (with data):  R object 
+* `foo.rda` serialized model:  file in R data formats storing a single serialized R object
+* `foo.adapt` adaptation information for 1 chain:  custom R object 
+* `foo.fit.single` fitted model for 1 chain: custom R object
+* `foo.fit.multiple` fitted model for multiple chains: custom R object
+* `foo.fit` fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit: custom R object
+* `foo.mle.fit` fitted model from Stan's point estimation: custom R object
+
+#### QUESTIONS
+
+1.  Do we allow a model to be specified via a string rather than a file?  Lots of R users seem to take this approach, and it allows a certain degree of automation of models, but it'll be a bit of a pain to support with make-like behavior.  
+1.  How do `foo.fit.single`, `foo.fit.multiple` and `foo.fit` relate to each other?   
+1.  Do the fit objects include the model?  
+1.  How does the `foo.mle.fit` relate to the MCMC fit objects, if at all?
+
 
 ## Main low-level functions
 * `foo.so <- stan_compile(“foo.stan”, boost_lib, eigen_lib, verbosity)`:  returns a compiled Stan program
