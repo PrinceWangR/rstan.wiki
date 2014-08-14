@@ -12,6 +12,7 @@ https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 * `foo.fit.multiple` : custom R object <br /> fitted model for multiple chains
 * `foo.fit` : custom R object <br /> fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit
 * `foo.mle.fit` : custom R object <br /> fitted model from Stan's point estimation
+* `foo.coda` : custom R object <br /> posterior samples, etc., independent of model
 
 #### QUESTIONS
 
