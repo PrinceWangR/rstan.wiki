@@ -3,15 +3,15 @@ Original proposal from Andrew and Bob:
 https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 
 ## Some of the intermediate objects we will need
-* `foo.stan` Stan program:  text file (or string in R?)
-* `foo.so` (Windows: `foo.dll`) compiled model:  a shared object (Windows: dynamic linked library) file
-* `foo.instantiated` model instance (with data):  R object 
-* `foo.rda` serialized model:  file in R data formats storing a single serialized R object
-* `foo.adapt` adaptation information for 1 chain:  custom R object 
-* `foo.fit.single` fitted model for 1 chain: custom R object
-* `foo.fit.multiple` fitted model for multiple chains: custom R object
-* `foo.fit` fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit: custom R object
-* `foo.mle.fit` fitted model from Stan's point estimation: custom R object
+* `foo.stan` : text file (or string in R?) <br /> Stan program
+* `foo.so` : a shared object (Windows: dynamic linked library) file <br /> (Windows: `foo.dll`) compiled model:  
+* `foo.instantiated` :  R object <br /> model instance (with data)
+* `foo.rda` :  file in R data formats storing a single serialized R object <br /> serialized model
+* `foo.adapt` :  custom R object <br /> adaptation information for 1 chain
+* `foo.fit.single` : custom R object <br /> fitted model for 1 chain
+* `foo.fit.multiple` : custom R object <br /> fitted model for multiple chains
+* `foo.fit` : custom R object <br /> fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit
+* `foo.mle.fit` : custom R object <br /> fitted model from Stan's point estimation
 
 #### QUESTIONS
 
