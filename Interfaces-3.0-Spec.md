@@ -20,11 +20,12 @@ https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 1.  How do `foo.fit.single`, `foo.fit.multiple` and `foo.fit` relate to each other?   
 1.  Do the fit objects include the model?  
 1.  How does the `foo.mle.fit` relate to the MCMC fit objects, if at all?
+1.  What to do about the seeds in the low-level functions so that pasting them all together gives the same result as higher-level functions?
 
 
 ## Main low-level functions
 * `foo.so <- stan_compile(“foo.stan”, boost_lib, eigen_lib, verbosity)`:  returns a compiled Stan program
-* `foo.instantiated <- stan_instantiate(foo.so, data, verbosity)`:  returns an instantiated Stan program (i.e., compiled program with data, so it's all good to go)
+* `foo.instantiated <- stan_instantiate(foo.so, data, verbosity)`:  returns an instantiated Stan program (i.e., compiled program with data, so it's all good to go);  also need to be able to initialize from random inits with specified interval or initialize with all 0 values
 * `foo.adapt <- stan_adapt(foo.instantiated, algorithm(sub_arguments), init, seed, chain_id, n_warmup, verbosity)`:  does the adaptation for one chain using the specified instantiated model, returns a list with the relevant state variables (values of all the parameters, step size, mass matrix, anything else that is needed for the specified algorithm to go) and also various diagnostics (number of leapfrog steps per iteration, Metropolis acceptance rates, anything else that might be useful)
 * `foo.fit.single <- stan_simulate(foo.instantiated, foo.adapt, algorithm(sub_arguments), parameters_to_save, parameters_to_not_save, init, seed, chain_id, n_iter, verbosity)`:  runs one chain using the specified instantiated model, returns a list including the simulated parameter values (in matrix or list form, I don't know which is easier) along with various diagnostics (number of leapfrog steps per iteration, Metropolis acceptance rates, anything else that might be useful)
 * `foo.fit.multiple <- stan_combine(list(foo.fit.single.1,foo.fit.single.2,...), verbosity)`:  combines several chains into a single object (a list or a 3-way array, I don't know which is easier)
