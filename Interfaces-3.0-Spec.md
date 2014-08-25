@@ -8,9 +8,9 @@ https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 * `foo.instantiated` :  R object <br /> model instance (with data)
 * `foo.rda` :  file in R data formats storing a single serialized R object <br /> serialized model
 * `foo.adapt` :  custom R object <br /> adaptation information for 1 chain
-* `foo.fit.single` : custom R object <br /> fitted model for 1 chain
-* `foo.fit.multiple` : custom R object <br /> fitted model for multiple chains
-* `foo.fit` : custom R object <br /> fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit
+* `foo.fit.single` : custom R object <br /> fitted model for 1 chain <br /> Note: harmonize variable names with Stan, chains -> num_chains, warmup -> num_warmup
+* `foo.fit.multiple` : custom R object <br /> fitted model for multiple chains <br /> Note: harmonize variable names with Stan
+* `foo.fit` : custom R object <br /> fitted model, with simulations from multiple chains and also diagnostic information, seeds, and everything else that is needed to replicate and evaluate the fit <br /> Note: harmonize variable names with Stan
 * `foo.mle.fit` : custom R object <br /> fitted model from Stan's point estimation
 * `foo.coda` : custom R object <br /> posterior samples, etc., independent of model
 
