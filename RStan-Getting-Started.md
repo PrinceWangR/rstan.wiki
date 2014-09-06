@@ -279,8 +279,10 @@ rng_seed <- ...;
 foo <- stan("foo.stan", data = foo_data, chains = 0)
 sflist <- 
   mclapply(1:4, mc.cores = 2, 
-           function(i) stan(fit = foo, data = foo_data, seed = rng_seed, 
-                            chains = 1, chain_id = i, refresh = -1))
+           function(i) stan(fit = foo, data = foo_data, 
+                            seed = rng_seed, 
+                            chains = 1, chain_id = i, 
+                            refresh = -1))
 ```
 
 The `1:4` indicates how many chains to run, and the `mc.cores` indicates how many cores to use;  as in this example, these don't have to match.  It's important that you use different values for chain ID and that you use `chains=1` in each call.  
@@ -309,7 +311,8 @@ CL = makeCluster(2)
 clusterExport(cl = CL, c("foo_data", "foo", "rng_seed")) 
 sflist1 <- parLapply(CL, 1:4, fun = function(cid) {  
   require(rstan)
-  stan(fit = foo, data = foo_data, chains = 1, iter = 2000, seed = rng_seed, chain_id = cid)
+  stan(fit = foo, data = foo_data, chains = 1, 
+       iter = 2000, seed = rng_seed, chain_id = cid)
 })
 
 fit <- sflist2stanfit(sflist1)
