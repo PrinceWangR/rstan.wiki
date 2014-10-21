@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.4.0_  &nbsp; <small>(21 July 2014)</small>
+### Latest Version: _2.5.0_  &nbsp; <small>(21 Oct 2014)</small>
 
 All install instructions below are for the latest version of RStan.
 
@@ -189,7 +189,7 @@ convergence, Rhat=1).
 ```
 
 
-In addition, as in BUGS (or JAGS), Stan (different from RStan here) needs all
+In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
 the data to be in an R dump file. In the case we have this file, rstan provides
 function `read_rdump` to read all the data into an R list.  For example, we
 have a file named _8schools.rdump_ that contains the following text in our
@@ -340,7 +340,7 @@ it is important to provide enough information such as the following:
 ### References
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
-  * The Stan Development Team (2014).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.3.0/stan-reference-2.4.0.pdf).  
+  * The Stan Development Team (2014).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.5.0/stan-reference-2.5.0.pdf).  
   * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
