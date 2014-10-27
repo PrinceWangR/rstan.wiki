@@ -73,47 +73,59 @@ This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
 coaching effects from eight schools. For simplicity, we call this example
 "eight schools." 
 
+First, we specify this model in a file called `8schools.stan` as follows
+(it can be found [here](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)):
+
 ```text
-schools_code <- '
-  data {
-    int<lower=0> J; // number of schools 
-    real y[J]; // estimated treatment effects
-    real<lower=0> sigma[J]; // s.e. of effect estimates 
-  }
-  parameters {
-    real mu; 
-    real<lower=0> tau;
-    real eta[J];
-  }
-  transformed parameters {
-    real theta[J];
-    for (j in 1:J)
-      theta[j] <- mu + tau * eta[j];
-  }
-  model {
-    eta ~ normal(0, 1);
-    y ~ normal(theta, sigma);
-  }
-'
-
-schools_dat <- list(J = 8, 
-                    y = c(28,  8, -3,  7, -1,  1, 18, 12),
-                    sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
-
-fit <- stan(model_code = schools_code, data = schools_dat, 
-            iter = 1000, chains = 4)
-
+data {
+  int<lower=0> J; // number of schools 
+  real y[J]; // estimated treatment effects
+  real<lower=0> sigma[J]; // s.e. of effect estimates 
+}
+parameters {
+  real mu; 
+  real<lower=0> tau;
+  real eta[J];
+}
+transformed parameters {
+  real theta[J];
+  for (j in 1:J)
+    theta[j] <- mu + tau * eta[j];
+}
+model {
+  eta ~ normal(0, 1);
+  y ~ normal(theta, sigma);
+}
 ```
 
 In this model, we let `theta` be transformed parameters of `mu` and `eta`
 instead of directly declaring `theta` as parameters. By parameterizing this
-way, the sampler will run more efficiently.  
+way, the sampler will run more efficiently. Assuming we have 
+[`8schools.rstan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
+file in our working directory, we can prepare the data 
+and fit the model as the following R code shows. 
 
-In RStan, we can also specify the Stan model using a file. For example, we can download
-[8schools.stan](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
-file to our working directory and use the following usage of function `stan` instead. 
 ```text
-fit1 <- stan(file = '8schools.stan', data = schools_dat, 
+schools_dat <- list(J = 8, 
+                    y = c(28,  8, -3,  7, -1,  1, 18, 12),
+                    sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
+
+fit <- stan(file = '8schools.stan', data = schools_dat, 
+            iter = 1000, chains = 4)
+```
+
+In RStan, we can also specify a Stan model using a character string by 
+using argument `model_code` of function `stan` instead. The following is a
+demonstration.
+
+```text
+# 
+# This is a demo of using model_code argument since 
+# we can use this file directly or put the string in R 
+# directly. 
+#  
+schools_code <- paste(readLines('8schools.stan'), collapse = '\n')
+fit1 <- stan(model_code = schools_code, data = schools_dat, 
              iter = 1000, chains = 4)
 ```
 
@@ -130,7 +142,7 @@ The object `fit2`, returned from function `stan` is an S4 object of class
 `stanfit`. Methods such as `print` and `plot` are associated with the fitted
 result so we can use the following code to check out the results in `fit2`. 
 `print` provides a summary for the parameter of the model as well
-as the log-posterior with name `lp__` (see the following example output).  
+as the log-posterior with name `lp__` (see the following example output).
 For more methods and details of class `stanfit`, see the help of class `stanfit`. 
 
 In particular, we can use `extract` function on `stanfit` objects to 
