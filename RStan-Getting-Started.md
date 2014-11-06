@@ -238,7 +238,7 @@ The data are about the growth of 30 rats weekly for five weeks.
 In the following table, we list the data, in which we use `x` to denote the dates
 the data were collected. We can try this example using the linked data 
 [rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)
-and model code [rats.stan](https://raw.github.com/stan-dev/stan/develop/src/models/bugs_examples/vol1/rats/rats.stan).
+and model code [rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan).
 
 Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36 
 -----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----
