@@ -309,7 +309,7 @@ fit <- sflist2stanfit(sflist)
 
 ##### Windows (use function `parLapply` in package `parallel`)
 
-On Windows, to run four chains for the model in file `foo.stan` in parallel on two cores, use the following.
+On Windows, to run four chains for the model in file `foo.stan` in parallel on two cores, follow the demo code below.
 
 ```
 library(parallel)
@@ -319,7 +319,7 @@ foo_data <- ...
 rng_seed <- ...
 foo <- stan(file = 'foo.stan', data = foo_data, chains = 0)
 
-CL = makeCluster(2)
+CL = makeCluster(2, outfile = 'parallel.log')
 clusterExport(cl = CL, c("foo_data", "foo", "rng_seed")) 
 sflist1 <- parLapply(CL, 1:4, fun = function(cid) {  
   require(rstan)
@@ -331,6 +331,9 @@ fit <- sflist2stanfit(sflist1)
 print(fit)
 stopCluster(CL)
 ```
+
+In the above code, we pass a file to `makeCluster` so we can look at the output
+from the child processes. This output file is helpful for debugging. 
 
 ### More Help
 
