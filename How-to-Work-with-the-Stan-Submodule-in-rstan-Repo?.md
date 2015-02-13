@@ -1,4 +1,4 @@
-In rstan, [stan repo](https://github.com/stan-dev/stan) is defined as a [submodule](http://git-scm.com/book/en/Git-Tools-Submodules). The first time we clone rstan repo, the source of *stan* will not be downloaded. So we need to execute the following `git` command.  Here is more doc about [cloning a project with submodules](http://git-scm.com/book/en/Git-Tools-Submodules#Cloning-a-Project-with-Submodules). 
+In this rstan repo, [stan repo](https://github.com/stan-dev/stan) is configured as a [submodule](http://git-scm.com/book/en/Git-Tools-Submodules). The first time we clone rstan repo, the source of *stan* will not be downloaded. So we need to execute the following `git` command.  Here is more doc about [cloning a project with submodules](http://git-scm.com/book/en/Git-Tools-Submodules#Cloning-a-Project-with-Submodules). 
 
 ```sh
 $ git submodule update --init
@@ -30,6 +30,15 @@ remote: Total 67778 (delta 39283), reused 66614 (delta 38174)
 Receiving objects: 100% (67778/67778), 63.97 MiB | 1.66 MiB/s, done.
 Resolving deltas: 100% (39283/39283), done.
 Submodule path 'stan': checked out '04cb63965acee7ce0d0c3b547f4be54e090c8d1c'
-$ git submodule update
+$ git submodule update 
 ```
+
+In particular, if we add `--remote` to `git submodule update`, it will update the HEAD of 
+stan repo to a branch that is default to master if not configured.  See [here](http://git-scm.com/book/en/v2/Git-Tools-Submodules) for more doc.
+
+```
+$ git submodule update --remote
+```
+
+
 
