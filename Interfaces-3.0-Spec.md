@@ -17,7 +17,8 @@ https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
 #### QUESTIONS
 
 1.  Do we allow a model to be specified via a string rather than a file?  Lots of R users seem to take this approach, and it allows a certain degree of automation of models, but it'll be a bit of a pain to support with make-like behavior.  
-1.  How do `foo.fit.single`, `foo.fit.multiple` and `foo.fit` relate to each other?   
+1.  How do `foo.fit.single`, `foo.fit.multiple` and `foo.fit` relate to each other? (In particular, chains
+need to be stored in memory contiguously if they are to be converted without a copy into an Eigen Matrix for Stan's consumption---e.g., for split_rhat calcuations)
 1.  Do the fit objects include the model?  
 1.  How does the `foo.mle.fit` relate to the MCMC fit objects, if at all?
 1.  What to do about the seeds in the low-level functions so that pasting them all together gives the same result as higher-level functions?
