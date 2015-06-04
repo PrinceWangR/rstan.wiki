@@ -1,3 +1,8 @@
+**DEPRECATED**
+
+New page: [User Interface Guidelines for Developers](https://github.com/stan-dev/stan/wiki/User-Interface-Guidelines-for-Developers)
+
+
 Original proposal from Andrew and Bob:
 
 https://groups.google.com/d/msg/stan-dev/k6f1OyhcaOQ/5lax1C9YXkQJ
