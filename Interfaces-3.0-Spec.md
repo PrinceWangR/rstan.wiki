@@ -2,6 +2,7 @@
 
 New page: [User Interface Guidelines for Developers](https://github.com/stan-dev/stan/wiki/User-Interface-Guidelines-for-Developers)
 
+---------------
 
 Original proposal from Andrew and Bob:
 
