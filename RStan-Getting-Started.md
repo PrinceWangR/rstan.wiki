@@ -80,6 +80,15 @@ Sys.setenv(MAKEFLAGS = "-j4")
 install.packages("rstan", repos = "http://cran.rstudio.com", 
                  dependencies = TRUE)
 ```
+Note to short course participants: If your installation on Windows fails with the message
+```text
+Package which is only available in source form, and may need compilation of C/C++/Fortran: ‘rstan’
+  These will not be installed
+```
+subsequently execute
+```R
+install.packages("http://win-builder.r-project.org/N627Ss1f1WNR/rstan_2.7.0.zip")
+```
 Or, if you want to install the archaic rstan 2.6.0 for some reason, run the following install script in R, which may ask you to select a CRAN mirror.
 ```R
 source("http://mc-stan.org/rstan/install.R", echo = TRUE, 
