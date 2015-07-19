@@ -1,9 +1,9 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.6.0_  &nbsp; <small>(06 Feb 2015)</small>
+### Latest Version: _2.7.0_  &nbsp; <small>(19 Jul 2015)</small>
 
-All install instructions below are for the latest version of RStan.
+Almost all install instructions below are for the latest version of RStan.
 
 ### Introduction 
 
@@ -22,7 +22,7 @@ For more information on Stan and its modeling language, see:
 
 #### R
 
-R version 2.15.1 or later is required (if you are on a Mac, you may need to reinstall if you upgraded Xcode); the latest version of R is available from
+R version 3.0.2 or later is required (if you are on a Mac, you may need to reinstall if you upgraded Xcode); the latest version of R is available from
 
 http://www.r-project.org/ 
 
@@ -40,22 +40,48 @@ work with the default configurations.
 * For Windows, see [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
 * For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
 
+#### Configuration
+
+This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. If you do not already have one, create a personal Makevars file as described at
+https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation
+The following should work to specify this file programatically:
+```R
+dotR <- file.path(Sys.getenv("HOME"), ".R")
+if (!dir.exists(dotR)) dir.create(dotR)
+M <- file.path(dotR, "Makevars")
+if (!file.exists(M)) file.create(M)
+cat("\nCXXFLAGS=-O3", file = M, sep = "\n", append = TRUE)
+```
+Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+
+In addition, on OS X only you should (unless you do not have clang++ installed) execute in R
+```R
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", file = M, sep = "\n", append = TRUE)
+```
+Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we recommend executing in R
+```R
+cat("\nCXXFLAGS+=-flto -ffat-lto-objects", file = M, sep = "\n", append = TRUE)
+```
+
 ### How to Install RStan
 
 * Open R (either the R GUI, in the terminal using command R, or by opening the RStudio application).
 
-* Set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
-
-```
+* For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
+```R
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Run the following install script in R, which may ask you to select a CRAN mirror.  
-
+* Install the latest rstan package exactly like this:
+```R
+install.packages("rstan", repos = "http://cran.rstudio.com", dependencies = TRUE)
 ```
+Or, if you want to install the archaic rstan 2.6.0 for some reason, run the following install script in R, which may ask you to select a CRAN mirror.
+```R
 source('http://mc-stan.org/rstan/install.R', echo = TRUE, max.deparse.length = 2000)
 install_rstan()
 ```
+However, some of the commands below may not work with rstan 2.6.0.
 
 * **Restart** You may need to restart R after the installation.
 
@@ -63,10 +89,19 @@ install_rstan()
 
 #### Load rstan
 The package names is rstan, so we need to use `library(rstan)` to load the package. 
-```text
-library(rstan) 
+```R
+library(rstan) # observe startup messages
 ```
- 
+As the startup message says, if you are using rstan locally on a multicore machine
+and have plenty of RAM to estimate your model in parallel, at this point execute
+```R
+rstan_options(auto_write = TRUE)
+options(mc.cores = parallel::detectCores())
+```
+These options respectively allow you to automatically save a bare version of a compiled
+Stan program to the hard disk so that it does not need to be recompiled and to execute
+multiple Markov chains in parallel.
+
 #### Example 1: Eight Schools
 
 This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
@@ -105,7 +140,7 @@ way, the sampler will run more efficiently. Assuming we have
 file in our working directory, we can prepare the data 
 and fit the model as the following R code shows. 
 
-```text
+```R
 schools_dat <- list(J = 8, 
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
@@ -114,33 +149,13 @@ fit <- stan(file = '8schools.stan', data = schools_dat,
             iter = 1000, chains = 4)
 ```
 
-In RStan, we can also specify a Stan model using a character string by 
-using argument `model_code` of function `stan` instead. The following is a
-demonstration.
+We can also specify a Stan model using a character string by 
+using argument `model_code` of function `stan` instead. However,
+this is not recommended.
 
-```text
-# 
-# This is a demo of using model_code argument since 
-# we can use this file directly or put the string in R 
-# directly. 
-#  
-schools_code <- paste(readLines('8schools.stan'), collapse = '\n')
-fit1 <- stan(model_code = schools_code, data = schools_dat, 
-             iter = 1000, chains = 4)
-```
-
-Once a model is fitted, we can use the fitted result as an input to 
-fit the model with other data or settings. This would save us time
-of compiling the C++ code for the model. By specifying parameter
-`fit` for function `stan`, we can fit the model again. For example,
-if we want to sample more iterations, we can proceed as follows. 
-```text
-fit2 <- stan(fit = fit1, data = schools_dat, iter = 10000, chains = 4)
-```
-
-The object `fit2`, returned from function `stan` is an S4 object of class
-`stanfit`. Methods such as `print` and `plot` are associated with the fitted
-result so we can use the following code to check out the results in `fit2`. 
+The object `fit`, returned from function `stan` is an S4 object of class
+`stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
+fitted result so we can use the following code to check out the results in `fit`. 
 `print` provides a summary for the parameter of the model as well
 as the log-posterior with name `lp__` (see the following example output).
 For more methods and details of class `stanfit`, see the help of class `stanfit`. 
@@ -152,19 +167,20 @@ In addition, S3 functions `as.array` and `as.matrix` are defined
 for `stanfit` object (using `help("as.array.stanfit")` to check
 out the help document in R). 
 
-```text
-print(fit2)
-plot(fit2)
+```R
+print(fit)
+plot(fit)
+pairs(fit, pars = c("mu", "tau", "lp__"))
 
-la <- extract(fit2, permuted = TRUE) # return a list of arrays 
+la <- extract(fit, permuted = TRUE) # return a list of arrays 
 mu <- la$mu 
 
 ### return an array of three dimensions: iterations, chains, parameters 
-a <- extract(fit2, permuted = FALSE) 
+a <- extract(fit, permuted = FALSE) 
 
 ### use S3 functions as.array (or as.matrix) on stanfit objects
-a2 <- as.array(fit2)
-m <- as.matrix(fit2)
+a2 <- as.array(fit)
+m <- as.matrix(fit)
 ```
 
 ```text
@@ -203,11 +219,11 @@ convergence, Rhat=1).
 
 In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
 the data to be in an R dump file. In the case we have this file, rstan provides
-function `read_rdump` to read all the data into an R list.  For example, we
-have a file named _8schools.rdump_ that contains the following text in our
+function `read_rdump` to read all the data into an R list.  For example, if we
+have a file named "8schools.rdump" that contains the following text in our
 working directory. 
 
-```text
+```R
 J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
 sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
@@ -215,16 +231,14 @@ sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
 
 
 Then we can read the data from "8schools.rdump" as follows. 
-```text
+```R
 schools_dat <- read_rdump('8schools.rdump')
 ```
 
-The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can specify the data for function `stan` using
-object names. That is, 
-```text
+The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can omit the `data` argument and `stan` will search the calling environment for objects that have the same names as in the data block of 8schools.stan. That is, 
+```R
 source('8schools.rdump') 
-fit <- stan(file = '8schools.stan', data = c("J", "y", "sigma_y"), 
-            iter = 1000, chains = 4) 
+fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
 ```
  
 
@@ -259,81 +273,14 @@ Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
  15  | 163 | 216 | 242 | 281 | 312 |     | 30  | 153 | 200 | 244 | 286 | 324 
 
 
-```text
-library(rstan)  
+```R
 y <- read.table('rats.txt', header = TRUE)
 x <- c(8, 15, 22, 29, 36)
-rats_dat <- list(N = nrow(y), T = ncol(y), 
-                 x = x, y = y, xbar = mean(x))
-rats_fit <- stan(file = 'rats.stan', data = rats_dat, verbose = FALSE)
+xbar <- mean(x)
+N <- nrow(y)
+T <- ncol(y)
+rats_fit <- stan(file = 'rats.stan', verbose = FALSE)
 ```
-
-#### Sample multiple chains in parallel
-
-To facilitate running multiple chains in parallel, RStan provides function `sflist2stanfit` to consolidate a list of `stanfit` objects for the same model to one `stanfit` object.  But it is the responsibility of users to run multiple chains on a local computer or on a cluster (RStan itself does not implement running multiple chains in parallel: in function `stan`, multiple chains are run sequentially).  Here we give a simple example using package `parallel` for Unix-like operating systems (such as Mac OS X and Linux) and Windows, respectively. Also see the example of function `sflist2stanfit' in rstan.
-
-```
-library(parallel)
-library(rstan)
-example(sflist2stanfit, run.dontrun = TRUE)
-```
-
-##### Unix-like OS (use function `mclapply` in package `parallel`)
-
-For example, to run four chains for the model in file `foo.stan` in parallel on two cores, use:
-
-```text
-library(parallel)
-library(rstan)
-
-foo_data <- ...;
-rng_seed <- ...;
-foo <- stan("foo.stan", data = foo_data, chains = 0)
-sflist <- 
-  mclapply(1:4, mc.cores = 2, 
-           function(i) stan(fit = foo, data = foo_data, 
-                            seed = rng_seed, 
-                            chains = 1, chain_id = i, 
-                            refresh = -1))
-```
-
-The `1:4` indicates how many chains to run, and the `mc.cores` indicates how many cores to use;  as in this example, these don't have to match.  It's important that you use different values for chain ID and that you use `chains=1` in each call.  
-
-If you already have a fit object (here `foo`) for `foo.stan`, you can specify `fit=foo` as an argument to `stan()` to avoid the overhead of compiling the model again for each chain. By specifying `chains=0` originally, the model compiles but does not draw any samples.
-
-To collect the results back into a single Stan fit object for inference, use:
-
-```
-fit <- sflist2stanfit(sflist)
-```
-
-##### Windows (use function `parLapply` in package `parallel`)
-
-On Windows, to run four chains for the model in file `foo.stan` in parallel on two cores, follow the demo code below.
-
-```
-library(parallel)
-library(rstan)
-
-foo_data <- ...
-rng_seed <- ...
-foo <- stan(file = 'foo.stan', data = foo_data, chains = 0)
-
-CL = makeCluster(2, outfile = 'parallel.log')
-clusterExport(cl = CL, c("foo_data", "foo", "rng_seed")) 
-sflist1 <- parLapply(CL, 1:4, fun = function(cid) {  
-  require(rstan)
-  stan(fit = foo, data = foo_data, chains = 1, 
-       iter = 2000, seed = rng_seed, chain_id = cid)
-})
-
-fit <- sflist2stanfit(sflist1)
-print(fit)
-stopCluster(CL)
-```
-
-In the above code, we pass a file to `makeCluster` so we can look at the output
-from the child processes. This output file is helpful for debugging. 
 
 ### More Help
 
@@ -348,7 +295,7 @@ it is important to provide enough information such as the following:
   * model code in Stan modeling language 
   * data 
   * necessary R code 
-  * dump of error message using `verbose=TRUE` for calling function `stan` 
+  * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` function
   * version of the C++ compiler, for example, using `g++ -v` to obtain this if `gcc` is used
   * information about R by using function `sessionInfo` in R 
 
