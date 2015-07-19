@@ -34,6 +34,15 @@ there is an additional step of choosing the "base" package before the download.
 The Linux and Mac versions of the R command-line and GUI should install and
 work with the default configurations.  
 
+#### RStudio
+
+Although it is not required, for most users we recommend installing RStudio version 
+0.99.441 or later from
+
+https://www.rstudio.com/products/rstudio/
+
+which has basic support for .stan file types.
+
 #### Toolchain
 
 * For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
