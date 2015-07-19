@@ -77,11 +77,13 @@ Sys.setenv(MAKEFLAGS = "-j4")
 
 * Install the latest rstan package exactly like this:
 ```R
-install.packages("rstan", repos = "http://cran.rstudio.com", dependencies = TRUE)
+install.packages("rstan", repos = "http://cran.rstudio.com", 
+                 dependencies = TRUE)
 ```
 Or, if you want to install the archaic rstan 2.6.0 for some reason, run the following install script in R, which may ask you to select a CRAN mirror.
 ```R
-source('http://mc-stan.org/rstan/install.R', echo = TRUE, max.deparse.length = 2000)
+source("http://mc-stan.org/rstan/install.R", echo = TRUE, 
+       max.deparse.length = 2000)
 install_rstan()
 ```
 However, some of the commands below may not work with rstan 2.6.0.
