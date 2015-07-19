@@ -287,6 +287,14 @@ T <- ncol(y)
 rats_fit <- stan(file = 'rats.stan', verbose = FALSE)
 ```
 
+#### Example 3: Anything
+
+You can run many of the BUGS examples and some others that we have created in Stan by executing
+```R
+model <- stan_demo()
+```
+and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where rstan was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
+
 ### More Help
 
 More details about RStan can be found in the documentation including the vignette of package rstan. 
