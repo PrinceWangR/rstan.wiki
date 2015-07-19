@@ -56,11 +56,13 @@ Be advised that setting the optimization level to 3 may prevent some other R pac
 
 In addition, on OS X only you should (unless you do not have clang++ installed) execute in R
 ```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", file = M, sep = "\n", append = TRUE)
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
+    file = M, sep = "\n", append = TRUE)
 ```
 Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we recommend executing in R
 ```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects", file = M, sep = "\n", append = TRUE)
+cat("\nCXXFLAGS+=-flto -ffat-lto-objects", 
+    file = M, sep = "\n", append = TRUE)
 ```
 
 ### How to Install RStan
