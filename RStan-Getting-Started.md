@@ -44,7 +44,8 @@ work with the default configurations.
 
 This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. If you do not already have one, create a personal Makevars file as described at
 https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation
-The following should work to specify this file programatically:
+The following should work to specify this file programatically, after you open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
+
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!dir.exists(dotR)) dir.create(dotR)
@@ -67,7 +68,7 @@ cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
 
 ### How to Install RStan
 
-* Open R (either the R GUI, in the terminal using command R, or by opening the RStudio application).
+* Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
 
 * For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
 ```R
