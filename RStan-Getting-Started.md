@@ -84,27 +84,10 @@ cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Install the latest rstan package exactly like this:
+* Install the latest rstan package and the packages it depends on and suggests exactly like this:
 ```R
-install.packages("rstan", repos = "http://cran.rstudio.com", 
-                 dependencies = TRUE)
+install.packages("rstan", dependencies = TRUE)
 ```
-Note to short course participants: If your installation on Windows fails with the message
-```text
-Package which is only available in source form, and may need compilation of C/C++/Fortran: ‘rstan’
-  These will not be installed
-```
-subsequently execute
-```R
-install.packages("http://win-builder.r-project.org/N627Ss1f1WNR/rstan_2.7.0.zip")
-```
-Or, if you want to install the archaic rstan 2.6.0 for some reason, run the following install script in R, which may ask you to select a CRAN mirror.
-```R
-source("http://mc-stan.org/rstan/install.R", echo = TRUE, 
-       max.deparse.length = 2000)
-install_rstan()
-```
-However, some of the commands below may not work with rstan 2.6.0.
 
 * **Restart** You may need to restart R after the installation.
 
