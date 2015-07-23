@@ -57,7 +57,7 @@ The following should work to specify this file programatically, after you open R
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
-if (!dir.exists(dotR)) dir.create(dotR)
+if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
 cat("\nCXXFLAGS=-O3", file = M, sep = "\n", append = TRUE)
