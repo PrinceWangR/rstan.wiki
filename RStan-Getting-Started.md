@@ -74,6 +74,8 @@ Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects", 
     file = M, sep = "\n", append = TRUE)
 ```
+Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
+
 
 ### How to Install RStan
 
