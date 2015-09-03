@@ -303,7 +303,7 @@ and choosing an example model from the list that pops up. The first time you cal
 More details about RStan can be found in the documentation including the vignette of package rstan. 
 For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
 and S4 class `stanfit`.  
-And see <a href="http://mc-stan.org/manual.html">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
+And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
 
 In addition, the [Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)
 can be used to discuss the use of Stan, post examples or ask questions about (R)Stan. When help is needed,
@@ -318,7 +318,7 @@ it is important to provide enough information such as the following:
 ### References
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
-  * The Stan Development Team (2014).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.6.0/stan-reference-2.6.0.pdf).  
+  * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.7.0/stan-reference-2.7.0.pdf).  
   * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
