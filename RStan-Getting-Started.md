@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.7.0_  &nbsp; <small>(19 Jul 2015)</small>
+### Latest Version: _2.8.0_  &nbsp; <small>(19 Sep 2015)</small>
 
 Almost all install instructions below are for the latest version of RStan.
 
@@ -318,7 +318,7 @@ it is important to provide enough information such as the following:
 ### References
   
   * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
-  * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.7.0/stan-reference-2.7.0.pdf).  
+  * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.8.0/stan-reference-2.8.0.pdf).  
   * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
