@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.8.0_  &nbsp; <small>(19 Sep 2015)</small>
+### Latest Version: _2.8.1_  &nbsp; <small>(19 Nov 2015)</small>
 
 Almost all install instructions below are for the latest version of RStan.
 
@@ -60,11 +60,12 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3", file = M, sep = "\n", append = TRUE)
+cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs", 
+    file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
 
-In addition, on OS X only you should (unless you do not have clang++ installed) execute in R
+In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
 ```R
 cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
     file = M, sep = "\n", append = TRUE)
@@ -282,12 +283,12 @@ Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
 
 
 ```R
-y <- read.table('rats.txt', header = TRUE)
+y <- read.table('https://raw.github.com/wiki/stan-dev/rstan/rats.txt', header = TRUE)
 x <- c(8, 15, 22, 29, 36)
 xbar <- mean(x)
 N <- nrow(y)
 T <- ncol(y)
-rats_fit <- stan(file = 'rats.stan', verbose = FALSE)
+rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
 #### Example 3: Anything
