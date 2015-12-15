@@ -1,193 +1,166 @@
-<wiki:toc max_depth="3" /> 
+<wiki:toc max_depth="3" />
 
 &nbsp;
 ### Latest Version: _2.8.2_  &nbsp; <small>(26 Nov 2015)</small>
 
-Almost all install instructions below are for the latest version of RStan.
+下の説明のほとんどはRStanの最新版に関するものです。
 
-### Introduction 
+### 導入
 
-RStan is the R (http://www.r-project.org/) interface for Stan. This how-to includes:
+RStanはStanをR (http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
 
-  * [Prerequisites for installing RStan](RStan-Getting-Started#prerequisites)
-  * [How to install RStan](RStan-Getting-Started#how-to-install-rstan)
-  * [How to use RStan](RStan-Getting-Started#how-to-use-rstan)
+  * [RStanをインストールする前準備](#anchor-prerequisites)
+  * [RStanのインストールの仕方](#anchor-how-to-install-rstan)
+  * [RStanの使い方](#anchor-how-to-use-rstan)
 
-For more information on Stan and its modeling language, see:
+Stanやその文法のさらなる情報が欲しい時は以下を参照してください:
 
   * [Stan Home Page](http://mc-stan.org/)
 
 
-### Prerequisites 
+### <div id="anchor-prerequisites">RStanをインストールする前準備</div>
 
 #### R
 
-R version 3.0.2 or later is required (if you are on a Mac, you may need to reinstall if you upgraded Xcode); the latest version of R is available from
+Rのバージョンは3.0.2かそれ以降が必要です（Macの場合、もしXcodeをアップグレードしているとRの再インストールが必要になるかもしれません）。最新版のRは以下から入手できます。
 
-http://www.r-project.org/ 
+https://www.r-project.org/
 
-Follow the download link, then choose a mirror (we recommend http://cran.rstudio.com/ 
-because it redirects to the closest reliable mirror), then
-click on the link for your platform (Windows, Linux, or Mac).  For Windows,
-there is an additional step of choosing the "base" package before the download.
+左のメニューの「Download」のところにある「CRAN」をクリックして、それからミラーサイトを選びます（http://cran.rstudio.com/ をオススメします。それは最も近くて信頼できるミラーサイトへリダイレクトしてくれるからです）。それからあなたのOS(Windows・Linux・Mac)にあわせてリンクをクリックします。Windowsだとダウンロードの前に「base」パッケージを選ぶもうひと手間があります。
 
-The Linux and Mac versions of the R command-line and GUI should install and
-work with the default configurations.  
+LinuxとMacの場合はRのコマンドラインとGUIをインストールしましょう。デフォルトの設定のままで大丈夫です。
 
 #### RStudio
 
-Although it is not required, for most users we recommend installing RStudio version 
-0.99.441 or later from
+必須ではありませんが、ほとんどのユーザにはRStudioのバージョン0.99.441かそれ以降をインストールすることをオススメします。
 
 https://www.rstudio.com/products/rstudio/
 
-which has basic support for .stan file types.
+.stanファイル（Stanのモデルを書くファイル）にも完璧ではありませんが対応しています。
 
-#### Toolchain
+#### C++コンパイラ
 
-* For Mac, see [RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions).
-* For Windows, see [How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows).
-* For Linux, use your package manager to install build-essential and a recent version of either g++ or clang++.
+* Macの場合、[RStan Mac OS X Prerequisite Installation Instructions ](https://github.com/stan-dev/rstan/wiki/RStan-Mac-OS-X-Prerequisite-Installation-Instructions) を見てください。
+* Windowsの場合、[How to install Rtools on Windows](https://github.com/stan-dev/rstan/wiki/Install-Rtools-for-Windows) を見てください。
+* Linuxの場合、使っているディストリビューションのパッケージマネージャーを使ってビルドに必要なものと最近のg++かclang++をインストールしてください。
 
-#### Configuration
+#### コンパイルの設定
 
-This subsection is optional in the sense that RStan should work without it. Nevertheless, the following is strongly recommended. If you do not already have one, create a personal Makevars file as described at
-https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation
-The following should work to specify this file programatically, after you open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
+この小節に書いてあることは必須ではありません、やらなくてもRStanは動くからです。でもやることを強くオススメします。もし個人のMakevarsファイルをまだ持っていないなら[このリンク先](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation)に従って作りましょう。
+以下の手順はRを起動して、そのMakevarsファイルをRで作る例です（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
 ```R
 dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs", 
+cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs",
     file = M, sep = "\n", append = TRUE)
 ```
-Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
+ひとつ注意があります。Rのパッケージの中にはコンパイルの設定が平凡な場合だけをテストしているものがあって、上で設定したようにコンパイルの最適化レベルを3にすると、そういうパッケージをソースからインストールする時に不具合がでるかもしれません。
 
-In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
+さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
 ```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
     file = M, sep = "\n", append = TRUE)
 ```
-Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we recommend executing in R
+最後に、もしg++のバージョンが4.9かそれ以降ならば（Linux以外では珍しいですが）、以下をR上で実行することをオススメします。
 ```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects", 
+cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
     file = M, sep = "\n", append = TRUE)
 ```
-Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
+Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対しては対応していません。でもg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
 
+### <div id="anchor-how-to-install-rstan">RStanのインストールの仕方</div>
 
-### How to Install RStan
+* Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
-* Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
-
-* For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
+* ソースからビルドする場合だけ（WindowsやOS Xでは珍しいと思いますが）、ビルドに何コア使うか指定します。例えば4コア使いたいならば、以下をR上で実行します。
 ```R
-Sys.setenv(MAKEFLAGS = "-j4") 
+Sys.setenv(MAKEFLAGS = "-j4")
 ```
 
-* Install the latest rstan package and the packages it depends on and suggests exactly like this:
+* rstanパッケージの最新版とそれが依存しているパッケージを以下のようにしてインストールします。
 ```R
 install.packages("rstan", dependencies = TRUE)
 ```
 
-* **Restart** You may need to restart R after the installation.
+* **Rの再起動** インストールの後はたぶんRの再起動が必要です。
 
-### How to Use RStan
+### <div id="anchor-how-to-use-rstan">RStanの使い方</div>
 
-#### Load rstan
-The package names is rstan, so we need to use `library(rstan)` to load the package. 
+#### rstanのload
+パッケージ名は「rstan」です、だから `library(rstan)` でrstanをloadする必要があります。
 ```R
-library(rstan) # observe startup messages
+library(rstan) # スタートアップのメッセージが表示される
 ```
-As the startup message says, if you are using rstan locally on a multicore machine
-and have plenty of RAM to estimate your model in parallel, at this point execute
+スタートアップのメッセージにあるように、もしマルチコアでメモリも十分にあるローカルマシンでrstanを使って並列で推定計算を実行させたい場合には、以下を実行します。
 ```R
 rstan_options(auto_write = TRUE)
 options(mc.cores = parallel::detectCores())
 ```
-These options respectively allow you to automatically save a bare version of a compiled
-Stan program to the hard disk so that it does not need to be recompiled and to execute
-multiple Markov chains in parallel.
+これらのoptionはそれぞれ、再コンパイルをしなくてすむようにコンパイル後のStanプログラムをハードディスクに保存すること、複数のマルコフ連鎖を並列で実行することを指定しています。
 
-#### Example 1: Eight Schools
+#### 例 1: Eight Schools
 
-This is an example in Section 5.5 of Gelman _et al_ (2003), which studied
-coaching effects from eight schools. For simplicity, we call this example
-"eight schools." 
+これはGelman _et al_ (2003)の5.5節にある例です。8つの学校における教育の効果を研究したものです。簡単のため、この例を「eight schools」と呼びます。
 
-First, we specify this model in a file called `8schools.stan` as follows
-(it can be found [here](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)):
+はじめに、このモデルを`8schools.stan`という名前で保存します。中身は以下の通りです（ファイルは[ここ](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)で見ることができます）。
 
 ```text
 data {
-  int<lower=0> J; // number of schools 
-  real y[J]; // estimated treatment effects
-  real<lower=0> sigma[J]; // s.e. of effect estimates 
+  int<lower=0> J;         // 学校の数
+  real y[J];              // 推定されている教育の効果
+  real<lower=0> sigma[J]; // 教育の効果の標準誤差
 }
+
 parameters {
-  real mu; 
+  real mu;
   real<lower=0> tau;
   real eta[J];
 }
+
 transformed parameters {
   real theta[J];
   for (j in 1:J)
     theta[j] <- mu + tau * eta[j];
 }
+
 model {
   eta ~ normal(0, 1);
   y ~ normal(theta, sigma);
 }
 ```
 
-In this model, we let `theta` be transformed parameters of `mu` and `eta`
-instead of directly declaring `theta` as parameters. By parameterizing this
-way, the sampler will run more efficiently. Assuming we have 
-[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)
-file in our working directory, we can prepare the data 
-and fit the model as the following R code shows. 
+このモデルでは、`theta`をparametersとして直接的に宣言する代わりに、`mu`と`eta`を使って`theta`を作りtransformed parametersにしています。このようにパラメータ化することでより効率的にサンプリングできます。[`8schools.stan`](https://raw.github.com/wiki/stan-dev/rstan/8schools.stan)を作業ディレクトリに置いたとすると、以下のRコードでデータを用意をしてモデルをフィッティングさせることができます。
 
 ```R
-schools_dat <- list(J = 8, 
+schools_dat <- list(J = 8,
                     y = c(28,  8, -3,  7, -1,  1, 18, 12),
                     sigma = c(15, 10, 16, 11,  9, 11, 10, 18))
 
-fit <- stan(file = '8schools.stan', data = schools_dat, 
+fit <- stan(file = '8schools.stan', data = schools_dat,
             iter = 1000, chains = 4)
 ```
 
-We can also specify a Stan model using a character string by 
-using argument `model_code` of function `stan` instead. However,
-this is not recommended.
+`stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。
 
-The object `fit`, returned from function `stan` is an S4 object of class
-`stanfit`. Methods such as `print`, `plot`, and `pairs` are associated with the
-fitted result so we can use the following code to check out the results in `fit`. 
-`print` provides a summary for the parameter of the model as well
-as the log-posterior with name `lp__` (see the following example output).
-For more methods and details of class `stanfit`, see the help of class `stanfit`. 
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスのS4オブジェクトです。`print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
-In particular, we can use `extract` function on `stanfit` objects to 
-obtain the samples. `extract` extracts samples from the stanfit
-object as a list of arrays for parameters of interest, or just an array. 
-In addition, S3 functions `as.array` and `as.matrix` are defined 
-for `stanfit` object (using `help("as.array.stanfit")` to check
-out the help document in R). 
+特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。`extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`と`as.matrix`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
 ```R
 print(fit)
 plot(fit)
 pairs(fit, pars = c("mu", "tau", "lp__"))
 
-la <- extract(fit, permuted = TRUE) # return a list of arrays 
-mu <- la$mu 
+la <- extract(fit, permuted = TRUE) # arraysのlistを返す
+mu <- la$mu
 
-### return an array of three dimensions: iterations, chains, parameters 
-a <- extract(fit, permuted = FALSE) 
+### iterations, chains, parametersの3次元arrayを返す
+a <- extract(fit, permuted = FALSE)
 
-### use S3 functions as.array (or as.matrix) on stanfit objects
+### stanfitオブジェクトにS3関数のas.array（やas.matrix）を使う
 a2 <- as.array(fit)
 m <- as.matrix(fit)
 ```
@@ -195,7 +168,7 @@ m <- as.matrix(fit)
 ```text
 > print(fit, digits = 1)
 Inference for Stan model: schools_code.
-4 chains, each with iter=1000; warmup=500; thin=1; 
+4 chains, each with iter=1000; warmup=500; thin=1;
 post-warmup draws per chain=500, total post-warmup draws=2000.
 
          mean se_mean  sd  2.5%  25%  50%  75% 97.5% n_eff Rhat
@@ -221,65 +194,48 @@ lp__     -5.0     0.1 2.6 -10.7 -6.6 -4.8 -3.1  -0.5   367    1
 
 Samples were drawn using NUTS2 at Fri Apr 12 22:09:54 2013.
 For each parameter, n_eff is a crude measure of effective sample size,
-and Rhat is the potential scale reduction factor on split chains (at 
+and Rhat is the potential scale reduction factor on split chains (at
 convergence, Rhat=1).
 ```
 
-
-In addition, as in BUGS (or JAGS), CmdStan (the command line interface to Stan) needs all
-the data to be in an R dump file. In the case we have this file, rstan provides
-function `read_rdump` to read all the data into an R list.  For example, if we
-have a file named "8schools.rdump" that contains the following text in our
-working directory. 
+さらに、BUGS（やJAGS）と同様に、CmdStan（Stanのコマンドラインインターフェース）を使うにはすべてのデータをRのdumpファイルの形式で持っておく必要があります。dumpファイルがある場合、rstanには`read_rdump`という関数があり、これを使って全てのデータを1つのRの名前付きリストとして読み込むことができます。例えば、作業ディレクトリに以下の中身を持つ "8schools.rdump" という名前のファイルがあるとします。
 
 ```R
 J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
 sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
 ```
-
-
-Then we can read the data from "8schools.rdump" as follows. 
+そうすると以下のように "8schools.rdump" からデータを読み込むことができます。
 ```R
 schools_dat <- read_rdump('8schools.rdump')
 ```
-
-The R dump file actually can be sourced using function `source` in R into the global environment. In this case, we can omit the `data` argument and `stan` will search the calling environment for objects that have the same names as in the data block of 8schools.stan. That is, 
+dumpファイルはRの`source`関数を使って読み込むこともでき、dumpファイル内の各変数はグローバル環境内のオブジェクトとなります。この場合、Stanを実行する時の`stan`関数の`data`引数を省略することができます。`stan`関数は 8schools.stan のdataブロックにある変数名と同じ名前のオブジェクトを呼び出された環境から探すからです。すなわち、
 ```R
-source('8schools.rdump') 
+source('8schools.rdump')
 fit <- stan(file = '8schools.stan', iter = 1000, chains = 4)
 ```
- 
 
-#### Example 2: Rats
+#### 例 2: Rats
 
-The Rats example is also a popular example. For example, we can find the
-[OpenBUGS](http://www.openbugs.net) version from
-[here](http://www.openbugs.net/Examples/Rats.html), which originally is from
-Gelfand _et al_ (1990). 
-The data are about the growth of 30 rats weekly for five weeks. 
-In the following table, we list the data, in which we use `x` to denote the dates
-the data were collected. We can try this example using the linked data 
-[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)
-and model code [rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan).
+Ratsの例も人気のある例です。 例えば、[ここ](http://www.openbugs.net/Examples/Rats.html)に[OpenBUGS](http://www.openbugs.net)バージョンがあり、オリジナルはGelfand _et al_ (1990)です。30匹のラットの体重を1週間ごと5週間にわたって記録したデータです。データは以下の表のようになっており、体重を記録した日付を表すのに`x`を使っています。この例を試すのにリンク先のデータとモデルのコードを使うことができます（[rats.txt](https://raw.github.com/wiki/stan-dev/rstan/rats.txt)と[rats.stan](https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan)）。
 
-Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36 
+Rat  | x=8 | x=15|x=22 | x=29|x=36 |     | Rat | x=8 | x=15|x=22 |x=29 |x=36
 -----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----
-  1  | 151 | 199 | 246 | 283 | 320 |     | 16  | 160 | 207 | 248 | 288 | 324 
-  2  | 145 | 199 | 249 | 293 | 354 |     | 17  | 142 | 187 | 234 | 280 | 316 
-  3  | 147 | 214 | 263 | 312 | 328 |     | 18  | 156 | 203 | 243 | 283 | 317 
-  4  | 155 | 200 | 237 | 272 | 297 |     | 19  | 157 | 212 | 259 | 307 | 336 
-  5  | 135 | 188 | 230 | 280 | 323 |     | 20  | 152 | 203 | 246 | 286 | 321 
-  6  | 159 | 210 | 252 | 298 | 331 |     | 21  | 154 | 205 | 253 | 298 | 334 
-  7  | 141 | 189 | 231 | 275 | 305 |     | 22  | 139 | 190 | 225 | 267 | 302 
-  8  | 159 | 201 | 248 | 297 | 338 |     | 23  | 146 | 191 | 229 | 272 | 302 
-  9  | 177 | 236 | 285 | 350 | 376 |     | 24  | 157 | 211 | 250 | 285 | 323 
- 10  | 134 | 182 | 220 | 260 | 296 |     | 25  | 132 | 185 | 237 | 286 | 331 
- 11  | 160 | 208 | 261 | 313 | 352 |     | 26  | 160 | 207 | 257 | 303 | 345 
- 12  | 143 | 188 | 220 | 273 | 314 |     | 27  | 169 | 216 | 261 | 295 | 333 
- 13  | 154 | 200 | 244 | 289 | 325 |     | 28  | 157 | 205 | 248 | 289 | 316 
- 14  | 171 | 221 | 270 | 326 | 358 |     | 29  | 137 | 180 | 219 | 258 | 291 
- 15  | 163 | 216 | 242 | 281 | 312 |     | 30  | 153 | 200 | 244 | 286 | 324 
+  1  | 151 | 199 | 246 | 283 | 320 |     | 16  | 160 | 207 | 248 | 288 | 324
+  2  | 145 | 199 | 249 | 293 | 354 |     | 17  | 142 | 187 | 234 | 280 | 316
+  3  | 147 | 214 | 263 | 312 | 328 |     | 18  | 156 | 203 | 243 | 283 | 317
+  4  | 155 | 200 | 237 | 272 | 297 |     | 19  | 157 | 212 | 259 | 307 | 336
+  5  | 135 | 188 | 230 | 280 | 323 |     | 20  | 152 | 203 | 246 | 286 | 321
+  6  | 159 | 210 | 252 | 298 | 331 |     | 21  | 154 | 205 | 253 | 298 | 334
+  7  | 141 | 189 | 231 | 275 | 305 |     | 22  | 139 | 190 | 225 | 267 | 302
+  8  | 159 | 201 | 248 | 297 | 338 |     | 23  | 146 | 191 | 229 | 272 | 302
+  9  | 177 | 236 | 285 | 350 | 376 |     | 24  | 157 | 211 | 250 | 285 | 323
+ 10  | 134 | 182 | 220 | 260 | 296 |     | 25  | 132 | 185 | 237 | 286 | 331
+ 11  | 160 | 208 | 261 | 313 | 352 |     | 26  | 160 | 207 | 257 | 303 | 345
+ 12  | 143 | 188 | 220 | 273 | 314 |     | 27  | 169 | 216 | 261 | 295 | 333
+ 13  | 154 | 200 | 244 | 289 | 325 |     | 28  | 157 | 205 | 248 | 289 | 316
+ 14  | 171 | 221 | 270 | 326 | 358 |     | 29  | 137 | 180 | 219 | 258 | 291
+ 15  | 163 | 216 | 242 | 281 | 312 |     | 30  | 153 | 200 | 244 | 286 | 324
 
 
 ```R
@@ -291,36 +247,33 @@ T <- ncol(y)
 rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-models/master/bugs_examples/vol1/rats/rats.stan')
 ```
 
-#### Example 3: Anything
+#### 例 3: 何でも！
 
-You can run many of the BUGS examples and some others that we have created in Stan by executing
+開発チームがBUGS example（WinBUGSに付属している例）の大部分やその他のモデルをStanで作成しており、以下を実行することで試すことができます。
 ```R
 model <- stan_demo()
 ```
-and choosing an example model from the list that pops up. The first time you call `stan_demo()`, it will ask you if you want to download these examples. You should choose option 1 to put them in the directory where rstan was installed so that they can be used in the future without redownloading them. The `model` object above is an instance of class `stanfit`, so you can call `print`, `plot`, `pairs`, `extract`, etc. on it afterward.
+このあとはモデルの例をポップアップで出てきたリストから選んでいきます。はじめて`stan_demo()`を呼ぶときは、これらの例をダウンロードするかどうかを聞いてきます。option 1を選んでrstanがインストールされたディレクトリに保存するようにしましょう。そうすると、またいつか実行する時に再ダウンロードしなくてもすみます。含まれる`model`オブジェクトは`stanfit`クラスのインスタンスなので、それらに対して、`print`・`plot`・`pairs`・`extract`を呼び出すことができます。
 
-### More Help
+### さらなるヘルプ
 
-More details about RStan can be found in the documentation including the vignette of package rstan. 
-For example, using `help(stan)` and `help("stanfit-class")` to check out the help for function `stan` 
-and S4 class `stanfit`.  
-And see <a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a> for details about Stan's samplers, optimizers, and the Stan modeling language.
+RStanに関するさらなる詳細はrstanパッケージのvignetteに含まれるドキュメントで見ることができます。例えば、`help(stan)`や`help("stanfit-class")`を使うことで`stan`関数やS4クラスである`stanfit`のヘルプを見ることができます。
+StanのサンプラーやオプティマイザーやStanの文法に関する詳細を知りたい時には<a href="http://mc-stan.org/documentation/">Stan's modeling language manual</a>を見てください。
 
-In addition, the [Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)
-can be used to discuss the use of Stan, post examples or ask questions about (R)Stan. When help is needed,
-it is important to provide enough information such as the following:
-  * model code in Stan modeling language 
-  * data 
-  * necessary R code 
-  * dump of error message using `verbose=TRUE` and `cores=1` when calling the `stan` function
-  * version of the C++ compiler, for example, using `g++ -v` to obtain this if `gcc` is used
-  * information about R by using function `sessionInfo` in R 
+さらに、Stanの使い方を議論したい場合には[Stan User's Mailing list](https://groups.google.com/forum/?fromgroups#!forum/stan-users)に例を投稿したり、(R)Stanについて質問してもよいでしょう。助けが必要な時は、以下に関する十分な情報もあわせて記述することが重要です。
+
+  * Stanのモデルコード
+  * データ
+  * 実行するのに必要なRコード
+  * `stan`関数を呼ぶときに`verbose=TRUE`かつ`cores=1`を指定して出力されたエラーメッセージのdump
+  * C++コンパイラのバージョン。もし`gcc`を使っているならば`g++ -v`で得ることができます。
+  * R上で`sessionInfo`関数で得ることができるRに関する情報
 
 ### References
-  
-  * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition. 
-  * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.8.0/stan-reference-2.8.0.pdf).  
-  * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985. 
+
+  * Gelman, A., Carlin, J. B., Stern, H. S., and Rubin, D. B. (2003). _Bayesian Data Analysis_, CRC Press, London, 2nd Edition.
+  * The Stan Development Team (2015).  [Stan Modeling Language User's Guide and Reference Manual](https://github.com/stan-dev/stan/releases/download/v2.8.0/stan-reference-2.8.0.pdf).
+  * Gelfand, A. E., Hills S. E., Racine-Poon, A., and Smith A. F. M. (1990). "Illustration of Bayesian Inference in Normal Data Models Using Gibbs Sampling", Journal of the American Statistical Association, 85, 972-985.
   * [Stan](http://mc-stan.org)
   * [R](http://www.r-project.org)
   * [BUGS](http://www.mrc-bsu.cam.ac.uk/bugs/)
