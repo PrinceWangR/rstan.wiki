@@ -2,7 +2,7 @@
 
 ## RStanをはじめよう 　　
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.8.2_  &nbsp; <small>(26 Nov 2015)</small>
+### Latest Version: _2.8.2_ <small>(26 Nov 2015)</small>
 
 下の説明のほとんどはRStanの最新版に関するものです。
 
@@ -47,7 +47,7 @@ https://www.rstudio.com/products/rstudio/
 
 #### コンパイルの設定
 
-この小節に書いてあることは必須ではありません、やらなくてもRStanは動くからです。でもやることを強くオススメします。もし個人のMakevarsファイルをまだ持っていないなら[このリンク先](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation)に従って作りましょう。
+この小節に書いてあることは必須ではありません、やらなくてもRStanは動くからです。でも設定することを強くオススメします。もし個人のMakevarsファイルをまだ持っていないなら[このリンク先](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Customizing-package-compilation)に従って作りましょう。
 以下の手順はRを起動して、そのMakevarsファイルをRで作る例です（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
 ```R
