@@ -1,6 +1,7 @@
 <wiki:toc max_depth="3" />
 
-&nbsp;
+## RStanをはじめよう 　　
+この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
 ### Latest Version: _2.8.2_  &nbsp; <small>(26 Nov 2015)</small>
 
 下の説明のほとんどはRStanの最新版に関するものです。
@@ -9,16 +10,16 @@
 
 RStanはStanをR (http://www.r-project.org/) から利用するためのインターフェースです。この文書では以下の説明をします:
 
-  * [RStanをインストールする前準備](#anchor-prerequisites)
-  * [RStanのインストールの仕方](#anchor-how-to-install-rstan)
-  * [RStanの使い方](#anchor-how-to-use-rstan)
+  * [RStanをインストールする前準備](#rstanをインストールする前準備)
+  * [RStanのインストールの仕方](#rstanのインストールの仕方)
+  * [RStanの使い方](#rstanの使い方)
 
 Stanやその文法のさらなる情報が欲しい時は以下を参照してください:
 
   * [Stan Home Page](http://mc-stan.org/)
 
 
-### <div id="anchor-prerequisites">RStanをインストールする前準備</div>
+### RStanをインストールする前準備
 
 #### R
 
@@ -71,7 +72,7 @@ cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
 ```
 Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対しては対応していません。でもg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
 
-### <div id="anchor-how-to-install-rstan">RStanのインストールの仕方</div>
+### RStanのインストールの仕方
 
 * Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
@@ -87,7 +88,7 @@ install.packages("rstan", dependencies = TRUE)
 
 * **Rの再起動** インストールの後はたぶんRの再起動が必要です。
 
-### <div id="anchor-how-to-use-rstan">RStanの使い方</div>
+### RStanの使い方
 
 #### rstanのload
 パッケージ名は「rstan」です、だから `library(rstan)` でrstanをloadする必要があります。
