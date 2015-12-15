@@ -146,9 +146,9 @@ fit <- stan(file = '8schools.stan', data = schools_dat,
 
 `stan`関数の`model_code`引数を使うことでStanのモデルをRコード内の文字列で指定することもできます。しかしながら、これはオススメできません。
 
-`stan`関数から返された`fit`オブジェクトは`stanfit`クラスのS4オブジェクトです。`print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
+`stan`関数から返された`fit`オブジェクトは`stanfit`クラスのS4オブジェクトです。 `print`・`plot`・`pairs`のような関数はフィットした結果と関連しており、このあとのコードを使って`fit`の中の結果を取り出すことができます。`print`はモデルのパラメータに加えて`lp__`という名前の対数事後確率（log-posterior）の要約を表示します（このあとの出力例を見てください）。他の関数や`stanfit`クラスの詳細が知りたい場合は、`stanfit`クラスのヘルプを見てください。
 
-特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。`extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`と`as.matrix`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
+特に、MCMCサンプルを得るには`stanfit`オブジェクトに対して`extract`関数を使います。 `extract`は`stanfit`オブジェクトから、興味あるパラメータのarraysのlistもしくは1つのarrayとしてMCMCサンプルを取り出します。さらに、`as.array`と`as.matrix`というS3関数が定義されています（R上で`help("as.array.stanfit")`を使ってヘルプを見てください）。
 
 ```R
 print(fit)
@@ -254,7 +254,7 @@ rats_fit <- stan(file = 'https://raw.githubusercontent.com/stan-dev/example-mode
 ```R
 model <- stan_demo()
 ```
-このあとはモデルの例をポップアップで出てきたリストから選んでいきます。はじめて`stan_demo()`を呼ぶときは、これらの例をダウンロードするかどうかを聞いてきます。option 1を選んでrstanがインストールされたディレクトリに保存するようにしましょう。そうすると、またいつか実行する時に再ダウンロードしなくてもすみます。含まれる`model`オブジェクトは`stanfit`クラスのインスタンスなので、それらに対して、`print`・`plot`・`pairs`・`extract`を呼び出すことができます。
+このあとはモデルの例をポップアップで出てきたリストから選んでいきます。はじめて`stan_demo()`を呼ぶときは、これらの例をダウンロードするかどうかを聞いてきます。option 1を選んでrstanがインストールされたディレクトリに保存するようにしましょう。そうすると、またいつか実行する時に再ダウンロードしなくてもすみます。含まれる`model`オブジェクトは`stanfit`クラスのインスタンスなので、それらに対して、　`print`・`plot`・`pairs`・`extract`を呼び出すことができます。
 
 ### さらなるヘルプ
 
