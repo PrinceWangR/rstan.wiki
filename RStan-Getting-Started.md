@@ -3,7 +3,7 @@
 &nbsp;
 ### Latest Version: _2.8.2_  &nbsp; <small>(26 Nov 2015)</small>
 
-Almost all install instructions below are for the latest version of RStan.
+Almost all install instructions below are for the aforementioned version of RStan.
 
 ### Introduction 
 
@@ -87,7 +87,7 @@ Using the C++11 standard is not currently by supported by Stan for versions of g
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Install the latest rstan package and the packages it depends on and suggests exactly like this:
+* The rstan package is currently in a version transition period, so see [RStan Transition Periods](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods). When rstan is _not_ currently in a version transition period, install the latest rstan package and the packages it depends on and suggests _exactly_ like this:
 ```R
 install.packages("rstan", dependencies = TRUE)
 ```
