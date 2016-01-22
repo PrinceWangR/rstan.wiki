@@ -2,9 +2,9 @@
 
 ## RStanをはじめよう 　　
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.8.2_ <small>(26 Nov 2015)</small>
+### Latest Version: _2.9.0_ <small>(06 Jan 2016)</small>
 
-下の説明のほとんどはRStanの最新版に関するものです。
+下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
 ### 導入
 
@@ -81,9 +81,21 @@ Stanは今のところC++11を使うことはg++ 4.6とそれより前のバー�
 Sys.setenv(MAKEFLAGS = "-j4")
 ```
 
-* rstanパッケージの最新版とそれが依存しているパッケージを以下のようにしてインストールします。
+* rstanパッケージの最新版とそれが依存しているパッケージを以下のように明示的に指定してインストールします。
 ```R
 install.packages("rstan", dependencies = TRUE)
+```
+
+あなたが指定しているミラーサイトからrstanの最新版を入手できない場合、以下を実行しましょう。
+```R
+options(repos = "https://cran.r-project.org")
+# もしhttpsを使ったダウンロードに対応していないならば、httpsの「s」を取って実行してください
+install.packages("rstan", dependencies = TRUE)
+```
+
+それでもうまくいかない場合、ソースからインストールすることを試してもよいかもしれません。
+```R
+install.packages("rstan", type = "source")
 ```
 
 * **Rの再起動** インストールの後はたぶんRの再起動が必要です。
