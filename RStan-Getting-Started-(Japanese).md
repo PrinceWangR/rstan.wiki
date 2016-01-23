@@ -1,4 +1,5 @@
 <wiki:toc max_depth="3" />
+## RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
 ### Latest Version: _2.9.0_ <small>(06 Jan 2016)</small>
 
