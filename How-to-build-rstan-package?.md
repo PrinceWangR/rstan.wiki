@@ -1,6 +1,6 @@
 #  Build and install package rstan 
 
-The files for rstan package is in folder _rstan_ under the root folder of rstan repo.  Under the root folder of rstan repo, folder _stan_ is the git submodule of the repo for [Stan](https://github.com/stan-dev/stan).  When the present working directory is _rstan_, rstan can be built (and installed) using GNU make. For example, to build rstan package: 
+The files for rstan package is in folder `rstan/` under the root folder of the repository. `StanHeaders/` houses the folders which include the math library and Stan folder, which are git submodules of the repos for [Stan](https://github.com/stan-dev/stan).  When the present working directory is `rstan/`, rstan can be built (and installed) using GNU make. For example, to build rstan package: 
 
 ```
 $ cd rstan 
@@ -46,7 +46,7 @@ R --vanilla CMD check --as-cran rstan_1.3.0.tar.gz
 ```
 
 # rstan unit tests
-Besides some tests included in rstan package, some external tests are in folder _tests_, which is also shown above. The tests defined there can be run after rstan is installed: 
+Besides some tests included in rstan package, some external tests are in folder `rstan/tests/`, which is also shown above. The tests defined there can be run after rstan is installed: 
 
 ```
 $ cd tests/
