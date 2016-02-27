@@ -60,7 +60,7 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs", 
+cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function", 
     file = M, sep = "\n", append = TRUE)
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
@@ -70,9 +70,9 @@ In addition, __on OS X only__ you should (unless you do not have clang++ install
 cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
     file = M, sep = "\n", append = TRUE)
 ```
-Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we recommend executing in R
+Finally, if using g++ version 4.9 or higher (which is rare on a Mac but now the default for Windows), we recommend executing in R
 ```R
-cat("\nCXXFLAGS+=-flto -ffat-lto-objects", 
+cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
     file = M, sep = "\n", append = TRUE)
 ```
 Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
@@ -102,12 +102,12 @@ If all else fails, you can try to install rstan from source via
 install.packages("rstan", type = "source")
 ```
 
-* **Restart** You may need to restart R after the installation.
+* **Restart** You may well need to restart R after the installation and verify that no objects created by an older version of RStan are (perhaps auto-)loaded into R before loading the rstan package as follows.
 
 ### How to Use RStan
 
 #### Load rstan
-The package names is rstan, so we need to use `library(rstan)` to load the package. 
+The package name is rstan, so we need to use `library(rstan)` to load the package. 
 ```R
 library(rstan) # observe startup messages
 ```
@@ -247,7 +247,6 @@ J <- 8
 y <- c(28,  8, -3,  7, -1,  1, 18, 12)
 sigma_y <- c(15, 10, 16, 11,  9, 11, 10, 18)
 ```
-
 
 Then we can read the data from "8schools.rdump" as follows. 
 ```R
