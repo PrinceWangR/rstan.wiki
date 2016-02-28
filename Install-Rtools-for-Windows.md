@@ -10,7 +10,7 @@ how to install Rtools on Windows.  This howto includes:
 ### Install Rtools
 
 Download Rtools from http://cran.r-project.org/bin/windows/Rtools/.
-(choose the most recent one that supports the version of R you have installed).
+(choose the most recent "frozen" one that supports the version of R you have installed).
    
 
 For installing Rtools, attention needs to be paid in a step where
