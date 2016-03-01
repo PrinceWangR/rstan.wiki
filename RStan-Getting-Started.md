@@ -77,7 +77,11 @@ cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs",
 ```
 Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
 
-You can verify that your configuration is correct by opening the file whose path is
+You can verify that your configuration is correct by executing
+```R
+cat(readLines(M), sep = "\n")
+```
+and if not, opening the file whose path is
 ```R
 cat(M)
 ```
