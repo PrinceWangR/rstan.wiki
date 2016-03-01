@@ -70,14 +70,18 @@ In addition, __on OS X only__ you should (unless you do not have clang++ install
 cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
     file = M, sep = "\n", append = TRUE)
 ```
-Finally, if using g++ version 4.9 or higher (which is rare on a Mac but now the default for Windows), we recommend executing in R
+Finally, if using g++ version 4.9 or higher (which is rare, except on Linux), we recommend executing in R
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
     file = M, sep = "\n", append = TRUE)
 ```
 Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
 
-
+You can verify that your configuration is correct by opening the file whose path is
+```R
+cat(M)
+```
+with a text editor.
 ### How to Install RStan
 
 * Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
