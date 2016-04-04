@@ -23,3 +23,6 @@ How to do various examples with RStan
 * [How to Work with the Stan Submodule on GitHub](https://github.com/stan-dev/rstan/wiki/How-to-work-with-the-stan-submodule-in-rstan-repo%3F) 
 <br />
 Instructions on how the RStan repository incorporates the Stan repository on GitHub
+
+* [Where do I create a new issue?](https://github.com/stan-dev/stan/wiki/Where-do-I-create-a-new-issue) 
+Information on how the Stan repositories tie together.
