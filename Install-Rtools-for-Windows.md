@@ -9,10 +9,13 @@ how to install Rtools on Windows.  This howto includes:
 
 ### Install Rtools
 
-Download Rtools from http://cran.r-project.org/bin/windows/Rtools/.
-(choose the most recent "frozen" one that supports the version of R you have installed).
+Download Rtools from http://cran.r-project.org/bin/windows/Rtools/. If you have installed
+R version 3.3.x, download and run Rtools33.exe. If you have installed R version 3.2.x or
+lower, do not use Rtools33.exe but rather choose the most recent "frozen" version that 
+supports the version of R you have installed. If you have more than one version of R, it
+is possible to have more than one version of Rtools, but you may have to adjust some
+environmental variables to compile a Stan program.
    
-
 For installing Rtools, attention needs to be paid in a step where
 we can edit the system `PATH` so that the C++
 compiler that is included in Rtools can be used by R. As indicated
@@ -31,8 +34,8 @@ Close the current R session.
 Open a new R session.
 
 Execute `Sys.getenv("PATH")` as the following to see if Rtools is
-included in system `PATH`. In the following output, the first two are 
-`c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.6-3\\bin` if Rtools is installed 
+included in system `PATH`. In the following output, the first few are 
+`c:\\Rtools\\bin` and `c:\\Rtools\\gcc-4.x-y\\bin` if Rtools is installed 
 to `c:\\Rtools`. If these two do no appear, check if installing Rtools had
 followed the above instruction. 
 One way is to reinstall Rtools and the other way is to edit system `PATH`
