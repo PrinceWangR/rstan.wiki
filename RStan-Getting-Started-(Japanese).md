@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" />
 ## RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.9.0_ <small>(06 Jan 2016)</small>
+### Latest Version: _2.9.0-3_ <small>(12 Feb 2016)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
@@ -22,7 +22,7 @@ Stanやその文法のさらなる情報が欲しい時は以下を参照して�
 
 #### R
 
-Rのバージョンは3.0.2かそれ以降が必要です（Macの場合、もしXcodeをアップグレードしているとRの再インストールが必要になるかもしれません）。最新版のRは以下から入手できます。
+Rのバージョンは3.0.2かそれ以降が必要です（Macの場合、もしXcodeをアップグレードしているとRのほか、様々なライブラリの再インストールが必要になるかもしれません）。しかし、RStanは3.2.0より前のバージョンだと何らかの点でうまく動かないことが知られています（ggplot2でのプロットが失敗するでしょう。また、`rstan.package.skeleton`関数が必要なファイルをダウンロードしないなど）。バージョン3.0.2というのは、最新のRが用意できないようなリモートサーバーで作業するために必要なバージョンです。RStanはRの最新の安定板とdevelop版でテストしています。もし、あなたが管理者権限を持っているなら、特にRStanのワークショップに参加する場合、Rの最新版を使わない理由はありません。最新版のRは以下から入手できます。
 
 https://www.r-project.org/
 
@@ -54,7 +54,7 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-typedefs",
+cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
     file = M, sep = "\n", append = TRUE)
 ```
 ひとつ注意があります。Rのパッケージの中にはコンパイルの設定が平凡な場合だけをテストしているものがあって、上で設定したようにコンパイルの最適化レベルを3にすると、そういうパッケージをソースからインストールする時に不具合がでるかもしれません。
@@ -64,18 +64,33 @@ cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function -Wno-unused-local-
 cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
     file = M, sep = "\n", append = TRUE)
 ```
-最後に、もしg++のバージョンが4.9かそれ以降ならば（Linux以外では珍しいですが）、以下をR上で実行することをオススメします。
+もしg++のバージョンが4.9かそれ以降ならば（Macでは珍しいですが）、以下をR上で実行することをオススメします。
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
     file = M, sep = "\n", append = TRUE)
 ```
 Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対しては対応していません。でもg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
 
+Rのバージョン3.3.xを使う場合、C++11をサポートしているg++ 4.9.xに対応したWindows用Rtoolsをダウンロードして使うことができます。C++11を使うかどうかに関わらず、もしRtools33（かそれ以降）を使うなら、以下を一度実行する必要があります。
+```R
+cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
+    file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
+    sep = "\n", append = TRUE)
+```
+以下を実行することで、設定が正しいか確かめることができます。
+```R
+cat(readLines(M), sep = "\n")
+```
+もし正しくなければ、ファイルのパスを以下で確かめて、そのファイルをテキストエディタで開いて編集することもできます。
+```R
+cat(M)
+```
+
 ### RStanのインストールの仕方
 
 * Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
-* ソースからビルドする場合だけ（WindowsやOS Xでは珍しいと思いますが）、ビルドに何コア使うか指定します。例えば4コア使いたいならば、以下をR上で実行します。
+* ソースからビルドする場合だけ（OS XやWindowsでは珍しいと思いますが）、ビルドに何コア使うか指定します。例えば4コア使いたいならば、以下をR上で実行します。
 ```R
 Sys.setenv(MAKEFLAGS = "-j4")
 ```
@@ -97,7 +112,12 @@ install.packages("rstan", dependencies = TRUE)
 install.packages("rstan", type = "source")
 ```
 
-* **Rの再起動** インストールの後はたぶんRの再起動が必要です。
+* **Rの再起動** インストールの後はたぶんRの再起動が必要です。 そしてrstanパッケージを呼び出す前に以前のバージョンのRStanによって作られた何らかのオブジェクトが勝手にloadされないか確かめてください。
+
+* Rで以下を実行して、C++が動くか確かめてください。
+```R
+example("cxxfunction", package = "inline", run.dontrun = TRUE)
+```
 
 ### RStanの使い方
 
