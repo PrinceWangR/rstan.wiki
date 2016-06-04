@@ -65,17 +65,18 @@ cat("\nCXXFLAGS=-O3 -mtune=native -Wno-unused-variable -Wno-unused-function",
 ```
 Be advised that setting the optimization level to 3 may prevent some other R packages from installing from source if they are only tested with the stock R configuration.
 
-In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
-```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
-    file = M, sep = "\n", append = TRUE)
-```
 If using g++ version 4.9 or higher (which is rare on a Mac), we recommend executing in R
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects  -Wno-unused-local-typedefs", 
     file = M, sep = "\n", append = TRUE)
 ```
 Using the C++11 standard is not currently by supported by Stan for versions of g++ up to and including 4.6 but is believed to work for later versions of g++ and any recent version of clang++.
+
+In addition, __on OS X only__ you should (unless you do not have clang++ installed) execute in R
+```R
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256", 
+    file = M, sep = "\n", append = TRUE)
+```
 
 Starting with R version 3.3.x, it is possible to download Rtools for Windows that uses g++ 4.9.x, which supports the C++11 standard. Regardless of whether you utilize the C++11 standard, if you use Rtools33 (or higher), then you need
 to execute the following once
