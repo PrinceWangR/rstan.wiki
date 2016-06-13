@@ -107,8 +107,8 @@ Sys.setenv(MAKEFLAGS = "-j4")
 
 * Install the latest rstan package and the packages it depends on and suggests _exactly_ like this:
 ```R
-# omit the "s" in "https" if you cannot handle https downloads
-install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
+# omit the 's' in 'https' if you cannot handle https downloads
+install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies = TRUE)
 ```
 If all else fails, you can try to install rstan from source via
 ```R
