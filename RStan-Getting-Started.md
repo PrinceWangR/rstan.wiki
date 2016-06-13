@@ -107,13 +107,8 @@ Sys.setenv(MAKEFLAGS = "-j4")
 
 * Install the latest rstan package and the packages it depends on and suggests _exactly_ like this:
 ```R
-install.packages("rstan", dependencies = TRUE)
-```
-If you cannot obtain the latest version of rstan from your mirror, you should call
-```R
-options(repos = "https://cran.r-project.org")
-# omit the "s" if you cannot handle https downloads
-install.packages("rstan", dependencies = TRUE)
+# omit the "s" in "https" if you cannot handle https downloads
+install.packages("rstan", repos = "https://cloud.r-project.org/", dependencies = TRUE)
 ```
 If all else fails, you can try to install rstan from source via
 ```R
@@ -124,7 +119,10 @@ install.packages("rstan", type = "source")
 
 * Verify that your toolchain works by executing in R
 ```R
-example("cxxfunction", package = "inline", run.dontrun = TRUE)
+fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
+	return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
+' )
+fx( 2L, 5 ) # should be 10
 ```
 
 ### How to Use RStan
