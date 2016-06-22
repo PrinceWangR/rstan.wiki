@@ -2,8 +2,9 @@ The `rstan` package depends on the `StanHeaders` package. When there is a new St
 
 ## Downgrading `StanHeaders`
 
-1. With a webbrowser, go to https://cran.r-project.org/src/contrib/Archive/StanHeaders/ and download whatever is the version with the most recent date.
-2. Call `install.packages(pkgs = file.choose(), repos = NULL)` and navigate to where you downloaded the previous `StanHeaders` in step 1.
+```
+install.packages("https://cran.r-project.org/src/contrib/Archive/StanHeaders/StanHeaders_2.9.0.tar.gz", repos = NULL)
+```
 
 At this point, the old version of `rstan` on CRAN should work but you probably want to upgrade to the new version of `rstan` when it becomes available on CRAN in a few days.
 
@@ -12,8 +13,9 @@ At this point, the old version of `rstan` on CRAN should work but you probably w
 There are two ways to upgrade to the new version of `rstan` that circumvent the traditional CRAN-based installation mechanism.
 
 ### Windows binary
-1. With a webbrowser, download http://win-builder.r-project.org/46ZTjEGxl4O9/rstan_2.9.0.zip
-2. Call `install.packages(pkgs = file.choose(), repos = NULL, dependencies = TRUE)` and navigate to where you downloaded the new `rstan` in step 1.
+```
+install.packages("http://win-builder.r-project.org/tthSiljQwJgp/rstan_2.10.0.zip", repos = NULL)
+```
 
 ### From GitHub source
 1. If you do not already have the `devtools` package, execute `install.packages("devtools")`.
