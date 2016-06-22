@@ -99,6 +99,10 @@ with a text editor.
 
 ### How to Install RStan
 
+We are currently in a transitional state. Please see [here](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods), rather than proceeding to the next few bullet points.
+
+***
+
 * Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
 
 * For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
