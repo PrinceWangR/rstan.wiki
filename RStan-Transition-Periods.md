@@ -14,10 +14,10 @@ There are two ways to upgrade to the new version of `rstan` that circumvent the 
 
 ### Windows binary
 ```
-install.packages("http://win-builder.r-project.org/tthSiljQwJgp/rstan_2.10.0.zip", repos = NULL)
+install.packages("http://win-builder.r-project.org/tthSiljQwJgp/rstan_2.10.0.zip", repos = NULL, dependencies = TRUE)
 ```
 
 ### From GitHub source
 1. If you do not already have the `devtools` package, execute `install.packages("devtools")`.
-2. Call `devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan")`
+2. Call `devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", dependencies = TRUE)`
 
