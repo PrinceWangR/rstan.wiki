@@ -14,7 +14,7 @@ There are two ways to upgrade to the new version of `rstan` that circumvent the 
 
 ### Windows binary
 ```
-install.packages("http://win-builder.r-project.org/tthSiljQwJgp/rstan_2.10.0.zip", repos = NULL, dependencies = TRUE)
+install.packages("http://win-builder.r-project.org/x96aOsjs06lS/rstan_2.10.1.zip", repos = NULL, dependencies = TRUE)
 ```
 
 ### From GitHub source
