@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.9.0-3_  &nbsp; <small>(12 Feb 2016)</small>
+### Latest Version: _2.10.1_  &nbsp; <small>(24 June 2016)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan.
 
@@ -99,10 +99,6 @@ with a text editor.
 
 ### How to Install RStan
 
-We are currently in a transitional state. Please see [here](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods), rather than proceeding to the next few bullet points.
-
-***
-
 * Open R (either the R GUI, in the terminal using command R, or by opening the recommended RStudio application).
 
 * For source builds only (which is atypical on Windows and OS X), set the number of processes to use for the build to the number of cores on your machine you want to devote to the build.  For example, to use 4 processes, execute the following in R.
@@ -170,11 +166,11 @@ parameters {
 transformed parameters {
   real theta[J];
   for (j in 1:J)
-    theta[j] <- mu + tau * eta[j];
+    theta[j] = mu + tau * eta[j];
 }
 model {
-  eta ~ normal(0, 1);
-  y ~ normal(theta, sigma);
+  target += normal_lpdf(eta | 0, 1);
+  target += normal_lpdf(y | theta, sigma);
 }
 ```
 
