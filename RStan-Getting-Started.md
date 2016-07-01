@@ -87,6 +87,13 @@ cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     sep = "\n", append = TRUE)
 ```
 
+If you use g++ version 6 or higher, you may want to turn off some verbose warnings that are not relevant to Stan by
+executing
+```R
+cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+    file = M, sep = "\n", append = TRUE)
+```
+
 You can verify that your configuration is correct by executing
 ```R
 cat(readLines(M), sep = "\n")
