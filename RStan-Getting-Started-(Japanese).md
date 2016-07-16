@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" />
 ## RStanをはじめよう
 この文書は[RStan Getting Started](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started)を日本語に翻訳したものです。
-### Latest Version: _2.9.0-3_ <small>(12 Feb 2016)</small>
+### Latest Version: _2.10.1_ <small>(24 June 2016)</small>
 
 下の説明のほとんどはRStanの上記のバージョンに関するものです。
 
@@ -54,29 +54,38 @@ dotR <- file.path(Sys.getenv("HOME"), ".R")
 if (!file.exists(dotR)) dir.create(dotR)
 M <- file.path(dotR, "Makevars")
 if (!file.exists(M)) file.create(M)
-cat("\nCXXFLAGS=-O3 -Wno-unused-variable -Wno-unused-function",
+cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused-function",
     file = M, sep = "\n", append = TRUE)
 ```
 ひとつ注意があります。Rのパッケージの中にはコンパイルの設定が平凡な場合だけをテストしているものがあって、上で設定したようにコンパイルの最適化レベルを3にすると、そういうパッケージをソースからインストールする時に不具合がでるかもしれません。
 
-さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
-```R
-cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
-    file = M, sep = "\n", append = TRUE)
-```
 もしg++のバージョンが4.9かそれ以降ならば（Macでは珍しいですが）、以下をR上で実行することをオススメします。
 ```R
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
     file = M, sep = "\n", append = TRUE)
 ```
-Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対しては対応していません。でもg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
+さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
+```R
+cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
+    file = M, sep = "\n", append = TRUE)
+```
 
-Rのバージョン3.3.xを使う場合、C++11をサポートしているg++ 4.9.xに対応したWindows用Rtoolsをダウンロードして使うことができます。C++11を使うかどうかに関わらず、もしRtools33（かそれ以降）を使うなら、以下を一度実行する必要があります。
+Rのバージョン3.3.xを使う場合、C++11をサポートしているg++ 4.9.xに対応したWindows用Rtoolsをダウンロードして使うことができます。Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対して対応していません。しかしg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
+
+C++11を使うかどうかに関わらず、もしRtools33（かそれ以降）を使うなら、以下を一度実行する必要があります。
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
     sep = "\n", append = TRUE)
 ```
+
+
+もしg++のversion 6かそれ以上を使う場合、 Stanに関係がない警告が出力されるのを止めたいと思うかもしれません。それには次を実行します。
+```
+cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
+    file = M, sep = "\n", append = TRUE)
+```
+
 以下を実行することで、設定が正しいか確かめることができます。
 ```R
 cat(readLines(M), sep = "\n")
@@ -88,11 +97,6 @@ cat(M)
 
 ### RStanのインストールの仕方
 
-私たちは、過渡状態になっています。むしろ、次のいくつかの箇条書きに進むよりも、この[リンクを](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods)参照してください。
-
-***
-
-
 * Rを起動します（R GUIでもターミナル上で起動したRでもオススメしたRStudioを起動して実行してもOKです）。
 
 * ソースからビルドする場合だけ（OS XやWindowsでは珍しいと思いますが）、ビルドに何コア使うか指定します。例えば4コア使いたいならば、以下をR上で実行します。
@@ -102,14 +106,8 @@ Sys.setenv(MAKEFLAGS = "-j4")
 
 * rstanパッケージの最新版とそれが依存しているパッケージを以下のように明示的に指定してインストールします。
 ```R
-install.packages("rstan", dependencies = TRUE)
-```
-
-あなたが指定しているミラーサイトからrstanの最新版を入手できない場合、以下を実行しましょう。
-```R
-options(repos = "https://cran.r-project.org")
 # もしhttpsを使ったダウンロードに対応していないならば、httpsの「s」を取って実行してください
-install.packages("rstan", dependencies = TRUE)
+install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies = TRUE)
 ```
 
 それでもうまくいかない場合、ソースからインストールすることを試してもよいかもしれません。
@@ -121,7 +119,10 @@ install.packages("rstan", type = "source")
 
 * Rで以下を実行して、C++が動くか確かめてください。
 ```R
-example("cxxfunction", package = "inline", run.dontrun = TRUE)
+fx <- inline::cxxfunction( signature(x = "integer", y = "numeric" ) , '
+  return ScalarReal( INTEGER(x)[0] * REAL(y)[0] ) ;
+')
+fx( 2L, 5 ) # 10になるはずです
 ```
 
 ### RStanの使い方
@@ -160,12 +161,12 @@ parameters {
 transformed parameters {
   real theta[J];
   for (j in 1:J)
-    theta[j] <- mu + tau * eta[j];
+    theta[j] = mu + tau * eta[j];
 }
 
 model {
-  eta ~ normal(0, 1);
-  y ~ normal(theta, sigma);
+  target += normal_lpdf(eta | 0, 1);
+  target += normal_lpdf(y | theta, sigma);
 }
 ```
 
