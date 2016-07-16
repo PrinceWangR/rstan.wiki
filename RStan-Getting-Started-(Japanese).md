@@ -64,6 +64,7 @@ cat("\nCXXFLAGS=-O3 -mtune=native -march=native -Wno-unused-variable -Wno-unused
 cat("\nCXXFLAGS+=-flto -ffat-lto-objects",
     file = M, sep = "\n", append = TRUE)
 ```
+
 さらに、__OS Xの場合だけ__ （clang++はインストールしたとして）以下をR上で実行する必要があります。
 ```R
 cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
@@ -81,7 +82,7 @@ cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
 ```
 
 もしg++のversion 6かそれ以上を使う場合、 Stanに関係がない警告が出力されるのを止めたいと思うかもしれません。それには次を実行します。
-```
+```R
 cat("\nCXXFLAGS += -Wno-ignored-attributes -Wno-deprecated-declarations", 
     file = M, sep = "\n", append = TRUE)
 ```
