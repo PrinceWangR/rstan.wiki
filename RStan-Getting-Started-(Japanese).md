@@ -73,12 +73,12 @@ cat("\nCC=clang", "CXX=clang++ -arch x86_64 -ftemplate-depth-256",
 Rのバージョン3.3.xを使う場合、C++11をサポートしているg++ 4.9.xに対応したWindows用Rtoolsをダウンロードして使うことができます。Stanは今のところC++11を使うことはg++ 4.6とそれより前のバージョンに対して対応していません。しかしg++のそれよりあとのバージョンとclang++の最近のバージョンでは動くと思います。
 
 C++11を使うかどうかに関わらず、もしRtools33（かそれ以降）を使うなら、以下を一度実行する必要があります。
+（訳注：もしRtoolsを`C:\Rtools`にインストールした場合は不要です。Cドライブ直下でないところにインストールした場合、以下のように`.Rprofile`で`BINPREF`を定義する、もしくはWindowsの環境変数を直接編集して設定する、もしくは`(Rのインストールフォルダ)\etc\x64\Makeconf`の19行目あたりの`BINPREF`を編集する必要があります）
 ```R
 cat('Sys.setenv(BINPREF = "C:/Rtools/mingw_$(WIN)/bin/")',
     file = file.path(Sys.getenv("HOME"), ".Rprofile"), 
     sep = "\n", append = TRUE)
 ```
-
 
 もしg++のversion 6かそれ以上を使う場合、 Stanに関係がない警告が出力されるのを止めたいと思うかもしれません。それには次を実行します。
 ```
