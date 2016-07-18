@@ -125,13 +125,14 @@ install.packages("http://win-builder.r-project.org/Z1N0He79FT3r/rstan_2.10.1-1.z
 If you do not use Windows, then it is unlikely that the path to R libraries would include a space, but if it does, then you can install rstan from GitHub via
 ```R
 install.packages("devtools")
-devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", dependencies = TRUE)
+devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan",
+                         dependencies = TRUE)
 ```
 
 * If your path to R libraries does _not_ include a space, then you can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
 # omit the 's' in 'https' if you cannot handle https downloads
-install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies = TRUE)
+install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies=TRUE)
 ```
 If all else fails, you can try to install rstan from source via
 ```R
