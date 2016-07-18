@@ -37,11 +37,11 @@ work with the default configurations.
 #### RStudio
 
 Although it is not required, for most users we recommend installing RStudio version 
-0.99.441 or later from
+0.99.1259  or later from
 
-https://www.rstudio.com/products/rstudio/
+http://www.rstudio.com/products/rstudio/download/preview
 
-which has basic support for .stan file types.
+which has basic support for .stan file types and syntax highlighting for Stan 2.10.0 and higher.
 
 #### Toolchain
 
@@ -113,7 +113,22 @@ with a text editor.
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Install the latest rstan package and the packages it depends on and suggests _exactly_ like this:
+* On Windows, it is reasonably common for the path to R libraries to contain a space, which unfortunately triggers a bug in the latest version of rstan on CRAN. To check, you can see if
+```R
+.libPaths()[1]
+```
+includes a space, such as "Program Files". To avoid this problem, you can install a temporary version of rstan from CRAN's winbuilder site
+```R
+install.packages("http://win-builder.r-project.org/Z1N0He79FT3r/rstan_2.10.1-1.zip",
+                 repos = NULL, dependencies = TRUE) 
+```
+If you do not use Windows, then it is unlikely that the path to R libraries would include a space, but if it does, then you can install rstan from GitHub via
+```R
+install.packages("devtools")
+devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", dependencies = TRUE)
+```
+
+* If your path to R libraries does _not_ include a space, then you can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
 # omit the 's' in 'https' if you cannot handle https downloads
 install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies = TRUE)
