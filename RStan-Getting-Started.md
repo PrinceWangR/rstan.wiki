@@ -1,7 +1,7 @@
 <wiki:toc max_depth="3" /> 
 
 &nbsp;
-### Latest Version: _2.10.1_  &nbsp; <small>(24 June 2016)</small>
+### Latest Version: _2.11.1_  &nbsp; <small>(24 June 2016)</small>
 
 Almost all install instructions below are for the aforementioned version of RStan.
 
@@ -36,7 +36,7 @@ work with the default configurations.
 
 #### RStudio
 
-Although it is not required, for most users we recommend installing RStudio version 
+Although it is not required, for most users we strongly recommend installing RStudio version 
 0.99.1259  or later from
 
 http://www.rstudio.com/products/rstudio/download/preview
@@ -113,23 +113,9 @@ with a text editor.
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* On Windows, it is reasonably common for the path to R libraries to contain a space, which unfortunately triggers a bug in the latest version of rstan on CRAN. To check, you can see if
-```R
-.libPaths()[1]
-```
-includes a space, such as "Program Files". To avoid this problem, you can install a temporary version of rstan from CRAN's winbuilder site
-```R
-install.packages("http://win-builder.r-project.org/Z1N0He79FT3r/rstan_2.10.1-1.zip",
-                 repos = NULL, dependencies = TRUE) 
-```
-If you do not use Windows, then it is unlikely that the path to R libraries would include a space, but if it does, then you can install rstan from GitHub via
-```R
-install.packages("devtools")
-devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan",
-                         dependencies = TRUE)
-```
+* Stan is currently in a transitionary period, so see [here](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods) rather than the next bullet point
 
-* If your path to R libraries does _not_ include a space, then you can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
+* Outside of transition periods, you can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
 # omit the 's' in 'https' if you cannot handle https downloads
 install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies=TRUE)
