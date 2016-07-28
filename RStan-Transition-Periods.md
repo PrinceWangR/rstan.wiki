@@ -3,7 +3,7 @@ The `rstan` package depends on the `StanHeaders` package. When there is a new St
 ## Downgrading `StanHeaders`
 
 ```
-install.packages("https://cran.r-project.org/src/contrib/Archive/StanHeaders/StanHeaders_2.9.0.tar.gz", repos = NULL)
+install.packages("https://cran.r-project.org/src/contrib/Archive/StanHeaders/StanHeaders_2.10.0-2.tar.gz", repos=NULL)
 ```
 
 At this point, the old version of `rstan` on CRAN should work but you probably want to upgrade to the new version of `rstan` when it becomes available on CRAN in a few days.
@@ -14,7 +14,7 @@ There are two ways to upgrade to the new version of `rstan` that circumvent the 
 
 ### Windows binary
 ```
-install.packages("http://win-builder.r-project.org/x96aOsjs06lS/rstan_2.10.1.zip", repos = NULL, dependencies = TRUE)
+install.packages("http://win-builder.r-project.org/y6g7YWaKlG60/rstan_2.11.1.zip", repos=NULL, dependencies = TRUE)
 ```
 
 ### From GitHub source
