@@ -15,7 +15,7 @@ There are two ways to upgrade to the new version of `rstan` that circumvent the 
 ### Windows binary
 ```
 install.packages("http://win-builder.r-project.org/s056FJOB6dWm/StanHeaders_2.11.0.zip", repos = NULL)
-install.packages("http://win-builder.r-project.org/y6g7YWaKlG60/rstan_2.11.1.zip", repos=NULL, dependencies = TRUE)
+install.packages("http://win-builder.r-project.org/y6g7YWaKlG60/rstan_2.11.1.zip", repos = NULL, dependencies = TRUE)
 ```
 
 ### From GitHub source
@@ -23,3 +23,16 @@ install.packages("http://win-builder.r-project.org/y6g7YWaKlG60/rstan_2.11.1.zip
 2. Call `install.packages("StanHeaders", type = "source")`
 3. Call `devtools::install_github("stan-dev/rstan", ref = "develop", subdir = "rstan/rstan", dependencies = TRUE)`
 
+## Installing `rstanarm`
+
+The `rstanarm` package depends on `StanHeaders` and `rstan`. You can install it during this transition period in one of two ways:
+
+### Windows binary
+```
+install.packages("http://win-builder.r-project.org/W5WP3aXY9786/rstanarm_2.11.1.zip", repos = NULL, dependencies = TRUE)
+```
+
+### From source
+```
+install.packages("rstanarm", repos = "https://cloud.r-project.org", type = "source", dependencies = TRUE)
+```
