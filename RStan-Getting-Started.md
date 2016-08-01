@@ -113,9 +113,7 @@ with a text editor.
 Sys.setenv(MAKEFLAGS = "-j4") 
 ```
 
-* Stan is currently in a transitionary period, so see [here](https://github.com/stan-dev/rstan/wiki/RStan-Transition-Periods) rather than the next bullet point
-
-* Outside of transition periods, you can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
+* You can install the latest rstan package and the packages it depends on and suggests from CRAN _exactly_ like this:
 ```R
 # omit the 's' in 'https' if you cannot handle https downloads
 install.packages('rstan', repos = 'https://cloud.r-project.org/', dependencies=TRUE)
